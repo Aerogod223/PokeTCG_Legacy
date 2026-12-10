@@ -6142,17 +6142,10 @@ BuzzapSelection:
 	jr z, .select_target
 	ld a, e
 	push af
-	ldtx hl, BuzzapColorlessQuestionText
-	call YesOrNoMenuWithText_SetCursorToYes
-	jr c, .colored
-	ld a, COLORLESS
-	jr .selected_color
-.colored
 	ld a, $80
 	ldtx hl, BuzzapChooseEnergyText
 	call HandleColorChangeScreen
 	jr c, .cancel_color
-.selected_color
 	ldh [hAIPkmnPowerEffectParam], a
 	pop af
 	ldh [hPlayAreaEffectTarget], a

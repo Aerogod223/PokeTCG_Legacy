@@ -19,6 +19,7 @@ AIActionTable_GoGoRainDance:
 	db ARTICUNO_LV35
 	db MAGIKARP
 	db SQUIRTLE
+	db KRABBY
 	db $00
 
 .list_bench
@@ -26,6 +27,7 @@ AIActionTable_GoGoRainDance:
 	db MAGIKARP
 	db ARTICUNO_LV35
 	db LAPRAS
+	db KRABBY
 	db $00
 
 .list_retreat
@@ -41,6 +43,8 @@ AIActionTable_GoGoRainDance:
 	ai_energy MAGIKARP,        2, -2
 	ai_energy GYARADOS,        4, +2
 	ai_energy LAPRAS,          3, +1
+	ai_energy KRABBY,          2, +0
+	ai_energy KINGLER,         4, +1
 	db $00
 
 .list_prize	

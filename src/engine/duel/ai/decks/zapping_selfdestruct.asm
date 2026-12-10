@@ -23,6 +23,7 @@ AIActionTable_ZappingSelfdestruct:
 	db ZAPDOS_LV40
 	db ZAPDOS_LV64
 	db DITTO
+	db DITTO_LV20
 	db $00
 
 .list_bench
@@ -34,6 +35,7 @@ AIActionTable_ZappingSelfdestruct:
 	db ZAPDOS_LV40
 	db ZAPDOS_LV64
 	db DITTO
+	db DITTO_LV20
 	db $00
 
 .list_retreat
@@ -52,6 +54,7 @@ AIActionTable_ZappingSelfdestruct:
 	ai_energy ZAPDOS_LV40,     3, +1
 	ai_energy ZAPDOS_LV64,     4, +1
 	ai_energy DITTO,           3, -1
+	ai_energy ELECTRODE_LV40,  3, +1
 	db $00
 
 .list_prize

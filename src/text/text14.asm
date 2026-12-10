@@ -457,10 +457,6 @@ ElectricShockDescription:
 	line "does 10 damage to itself."
 	done
 
-BuzzapColorlessQuestionText:
-	text "Choose Colorless Energy?"
-	done
-
 BuzzapChooseEnergyText:
 	text "Choose the Energy type."
 	done

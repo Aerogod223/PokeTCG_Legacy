@@ -81,5 +81,16 @@ ENDM
 DEF NUM_VALID_DECKS EQU const_value
 DEF NUM_DECK_IDS EQU const_value - 2
 
+; Club Master decks that replace the normal list once the player has 4+ medals.
+; They share the original deck ID (and AI) and are only selected by GetMedalAdjustedOpponentDeck.
+	const_skip ; NULL entry at the end of DeckPointers
+	deck_const FIRST_STRIKE_2_DECK
+	deck_const ROCK_CRUSHER_2_DECK
+	deck_const GO_GO_RAIN_DANCE_2_DECK
+	deck_const ZAPPING_SELFDESTRUCT_2_DECK
+	deck_const FLOWER_POWER_2_DECK
+	deck_const WONDERS_OF_SCIENCE_2_DECK
+	deck_const FIRE_CHARGE_2_DECK
+
 DEF NUM_STARTER_DECK_IDS EQU 7
 DEF NUM_AI_DECK_IDS EQU NUM_DECK_IDS - NUM_STARTER_DECK_IDS

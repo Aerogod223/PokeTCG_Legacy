@@ -20,6 +20,9 @@ AIActionTable_FirstStrike:
 	db SCYTHER
 	db MACHOP
 	db FARFETCHD
+	db HITMONLEE
+	db ELECTABUZZ_LV20
+	db MAGMAR_LV31
 	db $00
 
 .list_bench
@@ -28,6 +31,9 @@ AIActionTable_FirstStrike:
 	db HITMONCHAN
 	db SCYTHER
 	db FARFETCHD
+	db HITMONLEE
+	db ELECTABUZZ_LV20
+	db MAGMAR_LV31
 	db $00
 
 .list_retreat
@@ -40,6 +46,9 @@ AIActionTable_FirstStrike:
 	ai_energy ELECTABUZZ_LV35,    2, +1
 	ai_energy HITMONCHAN, 3, +1
 	ai_energy FARFETCHD,  3, +0
+	ai_energy HITMONLEE,       3, +1
+	ai_energy ELECTABUZZ_LV20, 2, +0
+	ai_energy MAGMAR_LV31,     2, +1
 	db $00
 
 .list_prize

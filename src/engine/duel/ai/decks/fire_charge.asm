@@ -21,6 +21,11 @@ AIActionTable_FireCharge:
 	db VULPIX
 	db FLYING_PIKACHU
 	db CHARMANDER
+	db PONYTA
+	db MAGMAR_LV24
+	db ELECTABUZZ_LV20
+	db SNORLAX
+	db PORYGON
 	db $00
 
 .list_bench
@@ -30,6 +35,11 @@ AIActionTable_FireCharge:
 	db TAUROS
 	db ELECTABUZZ_LV35
 	db MAGMAR_LV31
+	db PONYTA
+	db MAGMAR_LV24
+	db ELECTABUZZ_LV20
+	db SNORLAX
+	db PORYGON
 	db $00
 
 .list_retreat
@@ -49,6 +59,12 @@ AIActionTable_FireCharge:
 	ai_energy CHARMELEON,      3, +1
 	ai_energy CHARIZARD,       4, +3
 	ai_energy TAUROS,          3, +0
+	ai_energy PONYTA,          2, +0
+	ai_energy RAPIDASH,        3, +1
+	ai_energy MAGMAR_LV24,     3, +0
+	ai_energy ELECTABUZZ_LV20, 2, +0
+	ai_energy SNORLAX,         3, +0
+	ai_energy PORYGON,         3, +0
 	db $00
 
 .list_prize

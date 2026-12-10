@@ -6653,6 +6653,7 @@ LoadOpponentDeck:
 .not_practice_duel
 	inc a
 	inc a ; convert from *_DECK_ID constant read from wOpponentDeckID to *_DECK constant
+	farcall GetMedalAdjustedOpponentDeck
 	call LoadDeck
 	ld a, [wOpponentDeckID]
 	cp NUM_DECK_IDS + 1

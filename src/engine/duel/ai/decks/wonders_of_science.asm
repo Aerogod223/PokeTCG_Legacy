@@ -23,6 +23,10 @@ AIActionTable_WondersOfScience:
 	db MR_MIME
 	db GRIMER
 	db PORYGON
+	db JYNX
+	db MEW_LV23
+	db MEW_LV15
+	db TANGELA_LV8
 	db $00
 
 .list_bench
@@ -34,6 +38,10 @@ AIActionTable_WondersOfScience:
 	db MEWTWO_LV60
 	db MEWTWO_LV53
 	db MR_MIME
+	db JYNX
+	db MEW_LV23
+	db MEW_LV15
+	db TANGELA_LV8
 	db $00
 
 .list_retreat
@@ -49,6 +57,10 @@ AIActionTable_WondersOfScience:
 	ai_energy MEWTWO_ALT_LV60, 3, +1
 	ai_energy MEWTWO_LV60,     3, +1
 	ai_energy PORYGON,         3, +0
+	ai_energy JYNX,            3, +0
+	ai_energy MEW_LV23,        2, +0
+	ai_energy MEW_LV15,        1, +0
+	ai_energy TANGELA_LV8,     2, +0
 	db $00
 
 .list_prize

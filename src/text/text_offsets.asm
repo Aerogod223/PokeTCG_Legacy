@@ -3078,7 +3078,6 @@ TextOffsets::
 	textpointer BuzzapDescriptionCont
 	textpointer ElectricShockName
 	textpointer ElectricShockDescription
-	textpointer BuzzapColorlessQuestionText
 	textpointer BuzzapChooseEnergyText
 	textpointer BuzzapEnergyDescription
 	textpointer KindlingFireName

@@ -19,6 +19,7 @@ AIActionTable_FlowerPower:
 	db EXEGGCUTE
 	db DODUO
 	db BULBASAUR
+	db KANGASKHAN
 	db $00
 
 .list_bench
@@ -26,6 +27,7 @@ AIActionTable_FlowerPower:
 	db EXEGGCUTE
 	db DODUO
 	db TANGELA_LV12
+	db KANGASKHAN
 	db $00
 
 .list_retreat
@@ -44,6 +46,8 @@ AIActionTable_FlowerPower:
 	ai_energy TANGELA_LV12,   2, +1
 	ai_energy EXEGGCUTE,      3, +0
 	ai_energy EXEGGUTOR,     22, +2
+	ai_energy VENUSAUR_LV64,   3, +1
+	ai_energy KANGASKHAN,      3, +0
 	db $00
 
 .list_prize

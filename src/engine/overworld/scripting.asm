@@ -423,6 +423,58 @@ MedalEvents:
 	db EVENT_BEAT_MITCH
 
 
+; Club Masters (except Murray) use their second deck list once the player has 4+ medals.
+; preserves all registers except af
+; input:
+;	a = opponent deck to load (*_DECK constant)
+; output:
+;	a = deck that should actually be loaded
+GetMedalAdjustedOpponentDeck::
+	push hl
+	push bc
+	push de
+	ld d, a
+	ld hl, ClubMasterSecondDecks
+.find_deck
+	ld a, [hli]
+	cp -1
+	jr z, .keep_deck
+	cp d
+	ld a, [hli]
+	jr nz, .find_deck
+	ld e, a
+	ld hl, MedalEvents
+	lb bc, 0, 8
+.count_medals
+	ld a, [hli]
+	call GetEventValue
+	jr z, .next_medal
+	inc b
+.next_medal
+	dec c
+	jr nz, .count_medals
+	ld a, b
+	cp 4
+	jr c, .keep_deck
+	ld d, e
+.keep_deck
+	ld a, d
+	pop de
+	pop bc
+	pop hl
+	ret
+
+ClubMasterSecondDecks:
+	db FIRST_STRIKE_DECK,         FIRST_STRIKE_2_DECK
+	db ROCK_CRUSHER_DECK,         ROCK_CRUSHER_2_DECK
+	db GO_GO_RAIN_DANCE_DECK,     GO_GO_RAIN_DANCE_2_DECK
+	db ZAPPING_SELFDESTRUCT_DECK, ZAPPING_SELFDESTRUCT_2_DECK
+	db FLOWER_POWER_DECK,         FLOWER_POWER_2_DECK
+	db WONDERS_OF_SCIENCE_DECK,   WONDERS_OF_SCIENCE_2_DECK
+	db FIRE_CHARGE_DECK,          FIRE_CHARGE_2_DECK
+	db -1
+
+
 ; preserves bc and de
 ; input:
 ;	a = event ID
