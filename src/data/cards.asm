@@ -582,7 +582,7 @@ ButterfreeCard:
 	tx MegaDrainName ; name
 	tx ButterfreesMegaDrainDescription ; description
 	tx ButterfreesMegaDrainDescriptionCont ; description (cont)
-	db 50 ; damage
+	db 40 ; damage
 	db DAMAGE_NORMAL ; category
 	dw DrainHalfEffectCommands ; effect commands
 	db NONE ; flags 1
@@ -832,7 +832,7 @@ ArbokCard:
 	tx ToxicName ; name
 	tx ToxicDescription ; description
 	dw NONE ; description (cont)
-	db 10 ; damage
+	db 20 ; damage
 	db DAMAGE_NORMAL ; category
 	dw ToxicEffectCommands ; effect commands
 	db INFLICT_POISON ; flags 1
@@ -1832,7 +1832,7 @@ MukCard:
 	tx SludgeName ; name
 	tx MayInflictPoisonDescription ; description
 	dw NONE ; description (cont)
-	db 20 ; damage
+	db 30 ; damage
 	db DAMAGE_NORMAL ; category
 	dw MayInflictPoisonEffectCommands ; effect commands
 	db INFLICT_POISON ; flags 1
@@ -2016,16 +2016,16 @@ WeezingCard:
 	; attack 1
 	energy GRASS, 2 ; energies
 	tx SmogName ; name
-	tx InflictPoisonDescription ; description
+	tx FoulGasDescription ; description
 	dw NONE ; description (cont)
 	db 20 ; damage
 	db DAMAGE_NORMAL ; category
-	dw InflictPoisonEffectCommands ; effect commands
-	db INFLICT_POISON ; flags 1
+	dw FoulGasEffectCommands ; effect commands
+	db INFLICT_POISON | INFLICT_CONFUSION ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
 	db 0
-	db ATK_ANIM_SMOG ; animation
+	db ATK_ANIM_FOUL_GAS ; animation
 
 	; attack 2
 	energy GRASS, 2 ; energies
@@ -2528,7 +2528,7 @@ NinetalesLv35Card:
 	db ATK_ANIM_GLOW_EFFECT ; animation
 
 	; attack 2
-	energy FIRE, 2	 ; energies
+	energy FIRE, 1, COLORLESS, 2	 ; energies
 	tx DancingEmbersName ; name
 	tx DancingEmbersDescription ; description
 	dw NONE ; description (cont)
@@ -2664,7 +2664,7 @@ ArcanineLv45Card:
 	tx GrowlitheName ; pre-evo name
 
 	; attack 1
-	energy FIRE, 2, ; energies
+	energy FIRE, 1,  COLORLESS, 2, ; energies
 	tx FlamethrowerName ; name
 	tx ArcaninesFlamethrowerDescription ; description
 	dw NONE ; description (cont)

@@ -1085,24 +1085,25 @@ FlowerPowerDeck:
 
 StrangePsyshockDeck:
 	deck_list_start
-	card_item PSYCHIC_ENERGY, 15
+	card_item PSYCHIC_ENERGY, 14
 	card_item DOUBLE_COLORLESS_ENERGY, 4
 	card_item ABRA,            3
 	card_item KADABRA,         2
 	card_item ALAKAZAM,        3
 	card_item MR_MIME,         3
 	card_item CHANSEY,         2
-	card_item KANGASKHAN,      2
 	card_item TAUROS,          2
-	card_item MEWTWO_ALT_LV60, 3
-	card_item PROFESSOR_OAK,   3
-	card_item SCOOP_UP,        2
+	card_item MEWTWO_ALT_LV60, 2
+	card_item PROFESSOR_OAK,   2
 	card_item ENERGY_REMOVAL,  4
-	card_item DEFENDER,        2
 	card_item ITEM_FINDER,     1
-	card_item SWITCH,          3
+	card_item MAINTENANCE,     3
 	card_item BILL,            4
-	card_item COMPUTER_SEARCH, 2
+	card_item SUPER_ENERGY_REMOVAL, 1
+	card_item COMPUTER_SEARCH, 3
+	card_item ENERGY_SEARCH,   3
+	card_item SUPER_ENERGY_RETRIEVAL, 1
+	card_item GAMBLER,         3
 	deck_list_end
 	tx StrangePsyshockDeckName
 
@@ -1110,24 +1111,24 @@ WondersofScienceDeck:
 	deck_list_start
 	card_item GRASS_ENERGY,            9
 	card_item PSYCHIC_ENERGY,          9
-	card_item DOUBLE_COLORLESS_ENERGY, 2
+	card_item TANGELA_LV8,             2
 	card_item GRIMER,                  3
 	card_item MUK,                     3
-	card_item PINSIR,                  2
-	card_item SCYTHER,                 2
+	card_item PINSIR,                  1
+	card_item MEW_LV15,                1
 	card_item MEWTWO_LV53,             2
 	card_item MEWTWO_ALT_LV60,         1
 	card_item MEWTWO_LV60,             1
-	card_item MR_MIME,                 2
-	card_item PORYGON,                 1
-	card_item IMPOSTER_PROFESSOR_OAK,  2
+	card_item JYNX,                    2
+	card_item MEW_LV23,                2
+	card_item ENERGY_SEARCH,           3
 	card_item PROFESSOR_OAK,           3
 	card_item POKEDEX,                 1
 	card_item DEFENDER,                2
 	card_item SWITCH,                  3
 	card_item COMPUTER_SEARCH,         4
 	card_item BILL,                    3
-	card_item POKE_BALL,               2
+	card_item MAINTENANCE,             2
 	card_item ITEM_FINDER,             2
 	card_item LASS,                    1
 	deck_list_end
@@ -1863,64 +1864,66 @@ FlyinPokemonDeck:
 	deck_list_start
 	card_item GRASS_ENERGY,            16
 	card_item DOUBLE_COLORLESS_ENERGY,  4
-	card_item ZUBAT,                    3
+	card_item ZUBAT,                    2
 	card_item GOLBAT,                   2
-	card_item SCYTHER,                  2
+	card_item FARFETCHD,                2
 	card_item PIDGEY,                   3
 	card_item PIDGEOTTO,                3
-	card_item PIDGEOT_LV38,             1
+	card_item PIDGEOT_LV38,             2
 	card_item PIDGEOT_LV40,             1
 	card_item SPEAROW,                  3
 	card_item PROFESSOR_OAK,            3
 	card_item FEAROW,                   3
-	card_item BILL,                     3
-	card_item FEAROW,                   3
-	card_item IMPOSTER_PROFESSOR_OAK,   2
+	card_item BILL,                     4
+	card_item ENERGY_SEARCH,            3
+	card_item IMPOSTER_PROFESSOR_OAK,   1
 	card_item LASS,                     2
 	card_item COMPUTER_SEARCH,          2
-	card_item PLUSPOWER,               4
+	card_item PLUSPOWER,                4
 	deck_list_end
 	tx FlyinPokemonDeckName
 
 LovelyNidoranDeck:
 	deck_list_start
-	card_item GRASS_ENERGY,    17
-	card_item DOUBLE_COLORLESS_ENERGY,  2
+	card_item GRASS_ENERGY,    16
+	card_item DOUBLE_COLORLESS_ENERGY,  3
 	card_item NIDORANF,         3
 	card_item NIDORINA,         2
 	card_item NIDOQUEEN,        3
-	card_item NIDORANM,         4
-	card_item NIDORINO,         3
-	card_item NIDOKING,         4
+	card_item NIDORANM,         3
+	card_item NIDORINO,         2
+	card_item NIDOKING,         3
 	card_item GRIMER,           2
 	card_item MUK,              2
 	card_item KANGASKHAN,       2
 	card_item POKEMON_BREEDER,  4
 	card_item POKEMON_TRADER,   4
 	card_item PROFESSOR_OAK,    4
-	card_item BILL,             2
-	card_item SWITCH,           2
+	card_item POKE_BALL,         2
+	card_item BILL,             4
+	card_item SWITCH,           1	
 	deck_list_end
 	tx LovelyNidoranDeckName
 
 PoisonDeck:
 	deck_list_start
-	card_item GRASS_ENERGY,           20
+	card_item GRASS_ENERGY,           16
 	card_item EKANS,                   4
 	card_item ARBOK,                   3
-	card_item NIDORANM,                4
-	card_item NIDORINO,                3
-	card_item NIDOKING,                3
+	card_item BELLSPROUT,              4
+	card_item WEEPINBELL,              3
+	card_item VICTREEBEL,              3
 	card_item KOFFING,                 3
 	card_item GRIMER,                  2
 	card_item LICKITUNG,               2
 	card_item WEEZING,                 1
 	card_item PROFESSOR_OAK,           2
-	card_item IMPOSTER_PROFESSOR_OAK,  1
+	card_item GAMBLER,                 1
 	card_item POKEMON_BREEDER,         3
-	card_item BILL,                    3
-	card_item ENERGY_REMOVAL,          2
-	card_item DEFENDER,                4
+	card_item BILL,                    4
+	card_item COMPUTER_SEARCH,         3
+	card_item ENERGY_REMOVAL,          4
+	card_item PLUSPOWER,               2
 	deck_list_end
 	tx PoisonDeckName
 
