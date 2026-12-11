@@ -7459,7 +7459,7 @@ GengarCard:
 	db STAR ; rarity
 	db EVOLUTION | FOSSIL ; sets
 	db GENGAR
-	db 100 ; hp
+	db 110 ; hp
 	db STAGE2 ; stage
 	tx HaunterName ; pre-evo name
 

@@ -1470,8 +1470,7 @@ LegendaryRonaldDeck:
 MusclesforBrainsDeck:
 	deck_list_start
 	card_item FIGHTING_ENERGY,         12
-	card_item GRASS_ENERGY,             6
-	card_item DOUBLE_COLORLESS_ENERGY,  2
+	card_item GRASS_ENERGY,             8
 	card_item MACHOP,                   3
 	card_item MACHOKE,                  3
 	card_item MACHAMP,                  3
@@ -1483,10 +1482,10 @@ MusclesforBrainsDeck:
 	card_item BILL,                     4
 	card_item PROFESSOR_OAK,            2
 	card_item SUPER_POTION,             2
-	card_item DEFENDER,                 3
+	card_item FULL_HEAL,                2
 	card_item POKEMON_BREEDER,          4
 	card_item POKEMON_TRADER,           3
-	card_item GAMBLER,                  1
+	card_item GAMBLER,                  2
 	deck_list_end
 	tx MusclesforBrainsDeckName
 
@@ -1538,8 +1537,8 @@ LovetoBattleDeck:
 
 ExcavationDeck:
 	deck_list_start
-	card_item FIGHTING_ENERGY,     12
-	card_item WATER_ENERGY,        10
+	card_item FIGHTING_ENERGY,     8
+	card_item WATER_ENERGY,        12
 	card_item SHELLDER,            3
 	card_item CLOYSTER,            2
 	card_item OMANYTE,             3
@@ -1547,18 +1546,19 @@ ExcavationDeck:
 	card_item KABUTO,              3
 	card_item KABUTOPS,            2
 	card_item PROFESSOR_OAK,       3
-	card_item BILL,                3
+	card_item BILL,                4
 	card_item POKEMON_BREEDER,     3
 	card_item MYSTERIOUS_FOSSIL,   4
-	card_item SWITCH,              3
-	card_item GUST_OF_WIND,        3
+	card_item ENERGY_SEARCH,       3
+	card_item SWITCH,              2
+	card_item GUST_OF_WIND,        2
 	card_item COMPUTER_SEARCH,     4
 	deck_list_end
 	tx ExcavationDeckName
 
 BlisteringPokemonDeck:
 	deck_list_start
-	card_item FIGHTING_ENERGY,         20
+	card_item FIGHTING_ENERGY,         16
 	card_item DOUBLE_COLORLESS_ENERGY, 4
 	card_item RHYHORN,                 4
 	card_item RHYDON,                  4
@@ -1570,6 +1570,7 @@ BlisteringPokemonDeck:
 	card_item BILL,                    3
 	card_item SWITCH,                  3
 	card_item DEFENDER,                3
+	card_item ENERGY_SEARCH,   4
 	card_item GUST_OF_WIND,            2
 	card_item POTION,                  2
 	card_item MAINTENANCE,             2
@@ -1603,15 +1604,14 @@ WaterfrontPokemonDeck:
 	card_item TENTACRUEL,        2
 	card_item GOLDEEN,           4
 	card_item SEAKING,           4
-	card_item STARYU,            2
+	card_item STARYU,            3
 	card_item STARMIE,           2
-	card_item SLOWPOKE_LV18,     2
-	card_item SLOWBRO,           2
 	card_item BILL,              4
 	card_item ENERGY_RETRIEVAL,  2
 	card_item PROFESSOR_OAK,     2
 	card_item PLUSPOWER,         3
-	card_item SWITCH,            2
+	card_item GAMBLER,            2
+	card_item POKEMON_TRADER,     3
 	card_item POKEDEX,           1
 	card_item GUST_OF_WIND,      3
 	card_item ENERGY_REMOVAL,    2
@@ -1651,16 +1651,16 @@ SoundoftheWavesDeck:
 	card_item ARTICUNO_LV35,   2
 	card_item MAGIKARP,        2
 	card_item KANGASKHAN,       2
-	card_item LICKITUNG,       4
+	card_item LICKITUNG,       3
 	card_item GYARADOS,        2
 	card_item GRIMER,          2
 	card_item BILL,            3
 	card_item PROFESSOR_OAK,   2
 	card_item GUST_OF_WIND,    2
-	card_item SUPER_ENERGY_REMOVAL, 2
+	card_item SUPER_ENERGY_REMOVAL, 4
 	card_item SUPER_ENERGY_RETRIEVAL,  2
 	card_item ENERGY_REMOVAL,  4
-	card_item PLUSPOWER,       3
+	card_item PLUSPOWER,       2
 	card_item ITEM_FINDER,     2
 	deck_list_end
 	tx SoundoftheWavesDeckName
@@ -1735,23 +1735,21 @@ PowerGeneratorDeck:
 
 EtceteraDeck:
 	deck_list_start
-	card_item GRASS_ENERGY,     20
-	card_item BELLSPROUT,       4
-	card_item WEEPINBELL,       3
-	card_item VICTREEBEL,       3
-	card_item PARAS,            2
-	card_item PARASECT,         2
-	card_item TANGELA_LV8,      2
-	card_item TANGELA_LV12,     2
+	card_item GRASS_ENERGY,     18
+	card_item DOUBLE_COLORLESS_ENERGY,   4
+	card_item WEEDLE,           4
+	card_item KAKUNA,           3
+	card_item BEEDRILL,         3
+	card_item PORYGON,          3
+	card_item SCYTHER,          4
 	card_item FARFETCHD,        2
 	card_item KANGASKHAN,       2
 	card_item BILL,             3
 	card_item PROFESSOR_OAK,    3
 	card_item ENERGY_RETRIEVAL, 2
-	card_item SWITCH,           2
-	card_item GUST_OF_WIND,     2
 	card_item PLUSPOWER,        2
-	card_item SUPER_POTION,     1
+	card_item POKEMON_TRADER,   2
+	card_item RECYCLE,          2
 	card_item POKEMON_BREEDER,  3
 	deck_list_end
 	tx EtceteraDeckName
@@ -1762,9 +1760,9 @@ FlowerGardenDeck:
 	card_item CATERPIE,         3
 	card_item METAPOD,          2
 	card_item BUTTERFREE,       3
-	card_item WEEDLE,           3
-	card_item KAKUNA,           2
-	card_item BEEDRILL,         3
+	card_item SPEAROW,           3
+	card_item FEAROW,           2
+	card_item TANGELA_LV8,      3
 	card_item SCYTHER,          2
 	card_item PINSIR,           2
 	card_item BILL,             3
@@ -1805,68 +1803,73 @@ KaleidoscopeDeck:
 GhostDeck:
 	deck_list_start
 	card_item PSYCHIC_ENERGY,          17
-	card_item DOUBLE_COLORLESS_ENERGY,  3
-	card_item DODUO,                    2
-	card_item DODRIO,                   2
+	card_item DOUBLE_COLORLESS_ENERGY,  4
+	card_item RATTATA,                  2
+	card_item RATICATE,                 2
 	card_item LICKITUNG,                2
 	card_item GASTLY_LV8,               2
 	card_item GASTLY_LV17,              2
-	card_item HAUNTER_LV17,             2
+	card_item HAUNTER_LV17,             1
 	card_item HAUNTER_LV22,             2
-	card_item GENGAR,                   4
+	card_item GENGAR,                   3
 	card_item JYNX,                     3
-	card_item MR_MIME,                  2
+	card_item MR_MIME,                  1
 	card_item PROFESSOR_OAK,            4
 	card_item BILL,                     2
 	card_item POKEMON_BREEDER,          3
 	card_item GUST_OF_WIND,             3
 	card_item LASS,                     1
 	card_item SUPER_POTION,             2
+	card_item SWITCH,                   2
 	card_item POKEMON_FLUTE,            2
 	deck_list_end
 	tx GhostDeckName
 
 NapTimeDeck:
 	deck_list_start
-	card_item GRASS_ENERGY,     8
 	card_item PSYCHIC_ENERGY,  13
 	card_item HYPNO,            4
 	card_item DROWZEE,          3
-	card_item GASTLY_LV8,       3
-	card_item HAUNTER_LV17,     2
-	card_item PARAS,            3
-	card_item PARASECT,         2
-	card_item JIGGLYPUFF_LV14,  3
-	card_item WIGGLYTUFF,       3
+	card_item MR_MIME,          2
+	card_item MEW_LV8,          2
+	card_item CHANSEY,          3
+	card_item LICKITUNG,        2
+	card_item CLEFAIRY_DOLL,    3
+	card_item MYSTERIOUS_FOSSIL,3
 	card_item BILL,             4
-	card_item SWITCH,           2
-	card_item POKEMON_TRADER,   3
+	card_item COMPUTER_SEARCH,  4
+	card_item MAINTENANCE,      3
 	card_item PROFESSOR_OAK,    2
 	card_item ENERGY_SEARCH,    3
 	card_item GUST_OF_WIND,     2
+	card_item POKEMON_CENTER,   2
+	card_item GAMBLER,          3
+	card_item ITEM_FINDER,      2
 	deck_list_end
 	tx NapTimeDeckName
 
 StrangePowerDeck:
 	deck_list_start
-	card_item PSYCHIC_ENERGY,          10
-	card_item FIRE_ENERGY,             11
+	card_item PSYCHIC_ENERGY,          9
+	card_item FIRE_ENERGY,             9
+	card_item DOUBLE_COLORLESS_ENERGY,  4
 	card_item SLOWPOKE_LV9,             3
-	card_item SLOWBRO,                  2
-	card_item MAGMAR_LV31,              4
+	card_item SLOWBRO,                  3
+	card_item MAGMAR_LV31,              3
 	card_item VULPIX,                   3
-	card_item NINETALES_LV35,           3
-	card_item MEWTWO_LV53,              3
-	card_item MR_MIME,                  2
-	card_item MEW_LV23,                 2
+	card_item JYNX,                     1
+	card_item NINETALES_LV32,           3
+	card_item MEW_LV8,                  1
+	card_item PORYGON,                  2
+	card_item MEW_LV23,                 1
 	card_item POKEMON_TRADER,           3
-	card_item ENERGY_RETRIEVAL,         2
+	card_item ENERGY_RETRIEVAL,         1
 	card_item ENERGY_REMOVAL,           2
-	card_item SUPER_ENERGY_REMOVAL,     1
+	card_item SUPER_ENERGY_REMOVAL,     2
 	card_item ENERGY_SEARCH,            2
 	card_item BILL,                     3
-	card_item PROFESSOR_OAK,            2
-	card_item SCOOP_UP,                 2
+	card_item PROFESSOR_OAK,            3
+	card_item MR_FUJI,                  2
 	deck_list_end
 	tx StrangePowerDeckName
 
