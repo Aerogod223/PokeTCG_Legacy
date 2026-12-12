@@ -646,12 +646,11 @@ CharmanderAndFriendsDeck:
 	card_item CHARIZARD,         2
 	card_item GROWLITHE,         2
 	card_item ARCANINE_LV45,     1
-	card_item MAGMAR_LV24,       1
-	card_item PIKACHU_LV12,      2
+	card_item MAGMAR_LV24,       2
+	card_item PIKACHU_LV12,      3
 	card_item RAICHU_LV40,       1
+	card_item RAICHU_LV45,       1
 	card_item ELECTABUZZ_LV20,   1
-	card_item MAGNEMITE_LV13,    2
-	card_item MAGNETON_LV28,     1
 	card_item ZAPDOS_LV64,       1
 	card_item MEOWTH_LV14,       3
 	card_item PERSIAN,           2
@@ -1146,23 +1145,23 @@ WondersofScienceDeck:
 
 FireChargeDeck:
 	deck_list_start
-	card_item FIRE_ENERGY,             14
+	card_item FIRE_ENERGY,             15
 	card_item DOUBLE_COLORLESS_ENERGY,  4
 	card_item PONYTA,                   3
 	card_item RAPIDASH,                 2
-	card_item MAGMAR_LV24,              1
-	card_item MAGMAR_LV31,              3
-	card_item CHARMANDER,               4
-	card_item CHARMELEON,               3
-	card_item CHARIZARD,                3
+	card_item MAGMAR_LV24,              2
+	card_item MAGMAR_LV31,              2
+	card_item GROWLITHE,                4
+	card_item ARCANINE_LV34,            3
+	card_item ARCANINE_LV45,            3
 	card_item ELECTABUZZ_LV20,          2
 	card_item SNORLAX,                  2
 	card_item PROFESSOR_OAK,            2
 	card_item BILL,                     4
 	card_item ENERGY_RETRIEVAL,         2
-	card_item POKEMON_BREEDER,          3
-	card_item POKEMON_TRADER,           4
-	card_item ENERGY_SEARCH,            2
+	card_item DEFENDER,                 2
+	card_item POKEMON_TRADER,           3
+	card_item ENERGY_SEARCH,            3
 	card_item COMPUTER_SEARCH,          2
 	deck_list_end
 	tx FireChargeDeckName
@@ -1570,7 +1569,7 @@ BlisteringPokemonDeck:
 	card_item BILL,                    3
 	card_item SWITCH,                  3
 	card_item DEFENDER,                3
-	card_item ENERGY_SEARCH,   4
+	card_item ENERGY_SEARCH,           4
 	card_item GUST_OF_WIND,            2
 	card_item POTION,                  2
 	card_item MAINTENANCE,             2
@@ -1942,44 +1941,47 @@ PoisonDeck:
 
 AngerDeck:
 	deck_list_start
-	card_item FIRE_ENERGY,             10
-	card_item FIGHTING_ENERGY,          7
+	card_item FIRE_ENERGY,              5
+	card_item GRASS_ENERGY,            12
 	card_item DOUBLE_COLORLESS_ENERGY,  4
-	card_item ONIX,                     3
-	card_item CUBONE,                   2
-	card_item GROWLITHE,                3
-	card_item ARCANINE_LV34,            3
-	card_item DODUO,                    3
-	card_item DODRIO,                   2
-	card_item TAUROS,                   4
-	card_item PROFESSOR_OAK,            2
+	card_item CHARMANDER,               4
+	card_item CHARMELEON,               3
+	card_item CHARIZARD,                3
+	card_item TANGELA_LV12,             3
+	card_item TANGELA_LV8,              1
+	card_item PISNIR,                   1
+	card_item KOFFING,                  2
+	card_item WEEZING,                  2
+	card_item PONYTA,                   2
+	card_item PROFESSOR_OAK,            1
 	card_item BILL,                     4
 	card_item ENERGY_RETRIEVAL,         1
 	card_item COMPUTER_SEARCH,          2
-	card_item PLUSPOWER,                3
-	card_item SCOOP_UP,                 2
-	card_item DEFENDER,                 3
-	card_item GUST_OF_WIND,             2
+	card_item GAMBLER,                  3
+	card_item ENERGY_SEARCH,            2
+	card_item POKEMON_TRADER,           3
+	card_item POKEMON_BREEDER,          3
 	deck_list_end
 	tx AngerDeckName
 
 FlamethrowerDeck:
 	deck_list_start
-	card_item FIRE_ENERGY,             20
-	card_item MAGMAR_LV31,              2
-	card_item MAGMAR_LV24,              2
+	card_item FIRE_ENERGY,             18
+	card_item MAGMAR_LV31,              1
+	card_item MAGMAR_LV24,              3
 	card_item VULPIX,                   4
 	card_item NINETALES_LV32,           2
 	card_item NINETALES_LV35,           2
-	card_item GROWLITHE,                4
-	card_item ARCANINE_LV45,            4
+	card_item PONYTA,                   4
+	card_item RAPIDASH,                 3
 	card_item BILL,                     4
 	card_item POKEMON_TRADER,           3
 	card_item ENERGY_RETRIEVAL,         2
-	card_item SUPER_ENERGY_RETRIEVAL,   1
+	card_item SUPER_ENERGY_RETRIEVAL,   2
+	card_item ENERGY_SEARCH,            4
 	card_item SWITCH,                   2
-	card_item PLUSPOWER,                3
-	card_item PROFESSOR_OAK,            3
+	card_item PLUSPOWER,                2
+	card_item PROFESSOR_OAK,            2
 	card_item GUST_OF_WIND,             2
 	deck_list_end
 	tx FlamethrowerDeckName
@@ -1988,21 +1990,21 @@ ReshuffleDeck:
 	deck_list_start
 	card_item FIRE_ENERGY,             18
 	card_item DOUBLE_COLORLESS_ENERGY,  4
-	card_item PONYTA,                   3
-	card_item RAPIDASH,                 3
-	card_item PIDGEY,                   4
-	card_item PIDGEOTTO,                3
-	card_item PIDGEOT_LV38,             3
-	card_item JIGGLYPUFF_LV13,          2
-	card_item WIGGLYTUFF,               2
-	card_item MOLTRES_LV35,             2
-	card_item KANGASKHAN,               2
-	card_item BILL,                     3
-	card_item PROFESSOR_OAK,            2
-	card_item ENERGY_REMOVAL,           3
-	card_item SUPER_ENERGY_REMOVAL,     1
-	card_item SWITCH,                   3
-	card_item SUPER_POTION,             2
+	card_item LICKITUNG,                2
+	card_item CHANSEY,                  3
+	card_item MOLTRES_LV35,             4
+	card_item FLYING_PIKACHU,           1
+	card_item DITTO,                    2
+	card_item POKEMON_CENTER,           4
+	card_item BILL,                     4
+	card_item GAMBLER,                  2
+	card_item PROFESSOR_OAK,            1
+	card_item MR_FUJI,                  3
+	card_item ENERGY_RETRIEVAL,         3
+	card_item COMPUTER_SEARCH,          4
+	card_item ITEM_FINDER,              2
+	card_item SCOOP_up,                 2
+	card_item GUST_OF_WIND,             1
 	; this deck list has 63 cards
 	;deck_list_end
 	db 0
@@ -2288,17 +2290,17 @@ FireChargeDeck2:
 	card_item NINETALES_LV35,           2
 	card_item MAGMAR_LV24,              2
 	card_item MAGMAR_LV31,              2
-	card_item CHARMANDER,               4
-	card_item CHARMELEON,               3
-	card_item CHARIZARD,                3
-	card_item PORYGON,                  2
+	card_item GROWLITHE,                4
+	card_item ARCANINE_LV34,            2
+	card_item ARCANINE_LV45,            2
+	card_item CHANSEY,                  2
 	card_item SNORLAX,                  2
-	card_item PROFESSOR_OAK,            4
+	card_item PROFESSOR_OAK,            2
 	card_item BILL,                     4
-	card_item ENERGY_RETRIEVAL,         1
-	card_item POKEMON_BREEDER,          3
+	card_item SUPER_ENERGY_RETRIEVAL,   2
+	card_item ENERGY_REMOVAL,           3
 	card_item POKEMON_TRADER,           3
-	card_item ENERGY_SEARCH,            2
-	card_item COMPUTER_SEARCH,          2
+	card_item ENERGY_SEARCH,            4
+	card_item COMPUTER_SEARCH,          3
 	deck_list_end
 	tx FireChargeDeckName
