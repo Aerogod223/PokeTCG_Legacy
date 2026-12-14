@@ -645,19 +645,19 @@ Text06ea:
 	done
 
 Text06eb:
-	text "Oddish, Oddish,"
-	line "Roly-Poly Oddish!"
-	line "Oddish is so Roly-Poly"
-	line "and so cute!"
-	line "I'll give you this Vileplume"
-	line "if you give me an Oddish!"
+	text "Charizard, Charizard,"
+	line "Fire-breathing Charizard!"
+	line "Charizard is so cool"
+	line "and so powerful!"
+	line "I'll give you this Blastoise"
+	line "if you give me a Charizard!"
 	done
 
 Text06ec:
 	text "Hi!"
-	line "Did you bring me an Oddish?"
-	line "Will you trade your Oddish"
-	line "for my Vileplume?"
+	line "Did you bring me a Charizard?"
+	line "Will you trade your Charizard"
+	line "for my Blastoise?"
 	done
 
 Text06ed:
@@ -665,32 +665,32 @@ Text06ed:
 	done
 
 Text06ee:
-	text "I want an Oddish!"
-	line "A Roly-Poly Oddish!"
+	text "I want a Charizard!"
+	line "A Fire-breathing Charizard!"
 	done
 
 Text06ef:
 	text "Excuse me..."
-	line "Do you have an Oddish..."
+	line "Do you have a Charizard..."
 	done
 
 Text06f0:
 	text "Then let's trade!"
-	line "Vileplume for an Oddish!"
+	line "Blastoise for a Charizard!"
 	line "Oops!"
-	line "Your Oddish is in your deck!"
+	line "Your Charizard is in your deck!"
 	line "I can't take that!"
 	line "Please trade me some other time."
 	done
 
 Text06f1:
 	text "OK then, let's trade!"
-	line "Vileplume for an Oddish."
+	line "Blastoise for a Charizard."
 	done
 
 Text06f2:
-	text "<RAMNAME> traded an Oddish"
-	line "for a Vileplume!"
+	text "<RAMNAME> traded a Charizard"
+	line "for a Blastoise!"
 	done
 
 Text06f3:
@@ -699,93 +699,93 @@ Text06f3:
 	done
 
 Text06f4:
-	text "Pika Pika"
-	line "Pika Pika Pikachu!"
-	line "Pikachu's cute, but I prefer"
-	line "Clefairy!"
-	line "I'll give you this Pikachu"
-	line "if you give me a Clefairy!"
+	text "Venusaur, Venusaur,"
+	line "Flower-powered Venusaur!"
+	line "Venusaur is so strong"
+	line "and so beautiful!"
+	line "I'll give you this Charizard"
+	line "if you give me a Venusaur!"
 	done
 
 Text06f5:
 	text "Hi!"
-	line "Did you bring me a Clefairy?"
-	line "Would you trade your Clefairy"
-	line "for my Pikachu?"
+	line "Did you bring me a Venusaur?"
+	line "Would you trade your Venusaur"
+	line "for my Charizard?"
 	done
 
 Text06f6:
-	text "I want a Clefairy!"
-	line "Fairy, fairy, fairy!"
+	text "I want a Venusaur!"
+	line "Flower, flower, flower!"
 	done
 
 Text06f7:
 	text "Hi..."
-	line "Do you have a Clefairy..."
+	line "Do you have a Venusaur..."
 	done
 
 Text06f8:
 	text "Then let's trade!"
-	line "Pikachu for a Clefairy!"
+	line "Charizard for a Venusaur!"
 	line "Oops!"
-	line "Your Clefairy is in your deck!"
+	line "Your Venusaur is in your deck!"
 	line "I can't take that!"
 	line "Please trade me another time!"
 	done
 
 Text06f9:
 	text "OK then let's trade!"
-	line "Pikachu for Clefairy."
+	line "Charizard for Venusaur."
 	done
 
 Text06fa:
-	text "<RAMNAME> traded a Clefairy"
-	line "for a Pikachu!"
+	text "<RAMNAME> traded a Venusaur"
+	line "for a Charizard!"
 	done
 
 Text06fb:
-	text "Charizard! Charizard!"
-	line "Charizard, light my fire!"
-	line "Blastoise is cool,"
-	line "but I prefer Charizard!"
-	line "I'll give you this Blastoise"
-	line "if you give me a Charizard!"
+	text "Blastoise! Blastoise!"
+	line "Blastoise, cool my fire!"
+	line "Venusaur is neat,"
+	line "but I prefer Blastoise!"
+	line "I'll give you this Venusaur"
+	line "if you give me a Blastoise!"
 	done
 
 Text06fc:
 	text "Hi!"
-	line "Did you bring me a Charizard?"
-	line "Would you trade your Charizard"
-	line "for my Blastoise?"
+	line "Did you bring me a Blastoise?"
+	line "Would you trade your Blastoise"
+	line "for my Venusaur?"
 	done
 
 Text06fd:
-	text "I want a Charizard!"
-	line "Charizard! Charizard!"
+	text "I want a Blastoise!"
+	line "Blastoise! Blastoise!"
 	done
 
 Text06fe:
 	text "Excuse me..."
-	line "Do you have a Charizard..."
+	line "Do you have a Blastoise..."
 	done
 
 Text06ff:
 	text "Then let's trade!"
-	line "Blastoise for a Charizard."
+	line "Venusaur for a Blastoise."
 	line "Oops!"
-	line "Your Charizard is in your deck!"
+	line "Your Blastoise is in your deck!"
 	line "I can't take that."
 	line "Please trade me some other time!"
 	done
 
 Text0700:
 	text "OK then, let's trade!"
-	line "Blastoise for Charizard!"
+	line "Venusaur for Blastoise!"
 	done
 
 Text0701:
-	text "<RAMNAME> traded a Charizard"
-	line "for a Blastoise!"
+	text "<RAMNAME> traded a Blastoise"
+	line "for a Venusaur!"
 	done
 
 Text0702:

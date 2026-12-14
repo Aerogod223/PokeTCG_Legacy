@@ -18,7 +18,7 @@ OverworldScriptTable::
 	dw ScriptCommand_GiveCard
 	dw ScriptCommand_TakeCard
 	dw ScriptCommand_JumpIfAnyEnergyCardsInCollection
-	dw ScriptCommand_RemoveAllEnergyCardsFromCollection
+	dw ScriptCommand_RemoveAllFireEnergyFromCollection
 	dw ScriptCommand_JumpIfEnoughCardsOwned
 	dw ScriptCommand_JumpBasedOnFightingClubPupilStatus
 	dw ScriptCommand_SetActiveNPCDirection

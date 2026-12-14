@@ -630,6 +630,8 @@ EventVarMasks:
 	event_def $1d, %00001000 ; EVENT_BEAT_AERO
 	event_def $1d, %00010000 ; EVENT_BEAT_KARLOS
 	event_def $1d, %00100000 ; EVENT_BEAT_ZACH
+	event_def $1d, %10000000 ; EVENT_GRANDMASTER_REMATCH
+	event_def $1d, %01000000 ; EVENT_GRANDMASTER_REMATCH_DONE
 	assert_table_length NUM_EVENT_FLAGS
 
 
@@ -1370,9 +1372,8 @@ ScriptCommand_JumpIfAnyEnergyCardsInCollection:
 
 
 ; preserves de and hl
-ScriptCommand_RemoveAllEnergyCardsFromCollection:
-	ld c, GRASS_ENERGY
-.next_energy
+ScriptCommand_RemoveAllFireEnergyFromCollection:
+	ld c, FIRE_ENERGY
 	push bc
 	ld a, c
 	call GetCardCountInCollection
@@ -1386,10 +1387,6 @@ ScriptCommand_RemoveAllEnergyCardsFromCollection:
 
 .no_energy
 	pop bc
-	inc c
-	ld a, c
-	cp DOUBLE_COLORLESS_ENERGY + 1
-	jr c, .next_energy
 	jp IncreaseScriptPointerBy1
 
 

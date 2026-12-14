@@ -42,6 +42,11 @@ PokemonDomeAfterDuel:
 	dw Script_BeatRonald1InPokemonDome
 	dw Script_LostToRonald1InPokemonDome
 
+	db NPC_IMAKUNI
+	db NPC_IMAKUNI
+	dw Script_BeatImakuniInPokemonDome
+	dw Script_LostToImakuniInPokemonDome
+
 	db $00
 
 PokemonDomeLoadMap:
@@ -174,6 +179,14 @@ Preload_Ronald1InPokemonDome:
 	scf
 	ret
 
+; Imakuni only appears during the Grandmaster rematch.
+Preload_ImakuniInPokemonDome:
+	get_event_value EVENT_GRANDMASTER_REMATCH
+	or a
+	ret z
+	scf
+	ret
+
 Script_f7ed:
 	jump_if_event_true EVENT_RECEIVED_LEGENDARY_CARDS, .ows_f7f9
 	print_npc_text Text0562
@@ -246,6 +259,26 @@ Script_f84c:
 	script_jump Script_f7ed.ows_f804
 
 .ows_f85f
+; offer the Grandmaster rematch challenge once enough cards have been collected.
+	jump_if_enough_cards_owned 234, .check_rematch
+	script_jump .enter_arena
+.check_rematch
+	jump_if_event_true EVENT_GRANDMASTER_REMATCH_DONE, .enter_arena
+	jump_if_event_true EVENT_GRANDMASTER_REMATCH, .enter_arena
+	print_npc_text GrandmasterRematchOfferText
+	ask_question_jump GrandmasterRematchQuestionText, .start_rematch
+	script_jump .enter_arena
+.start_rematch
+	set_event EVENT_GRANDMASTER_REMATCH, TRUE
+; start the challenge from scratch
+	zero_out_event_value EVENT_CHALLENGED_GRAND_MASTERS
+	zero_out_event_value EVENT_POKEMON_DOME_STATE
+	zero_out_event_value EVENT_COURTNEY_STATE
+	zero_out_event_value EVENT_STEVE_STATE
+	zero_out_event_value EVENT_JACK_STATE
+	zero_out_event_value EVENT_ROD_STATE
+	zero_out_event_value EVENT_CHALLENGED_RONALD
+.enter_arena
 	print_npc_text Text0568
 	close_text_box
 	jump_if_player_coords_match 14, 22, .ows_f86f
@@ -353,6 +386,12 @@ Script_f84c:
 	set_dialog_npc NPC_COURTNEY
 	move_active_npc NPCMovement_fba6
 	set_active_npc_direction WEST
+	jump_if_event_false EVENT_GRANDMASTER_REMATCH, .normal_courtney_duel
+	print_npc_text CourtneyRematchText
+	start_duel PRIZES_6, COURTNEY_REMATCH_DECK_ID, MUSIC_DUEL_THEME_3
+	quit_script_fully
+
+.normal_courtney_duel
 	test_if_event_false EVENT_RECEIVED_LEGENDARY_CARDS
 	print_variable_npc_text Text0574, Text0575
 	start_duel PRIZES_6, LEGENDARY_MOLTRES_DECK_ID, MUSIC_DUEL_THEME_3
@@ -406,6 +445,12 @@ Script_BeatCourtney:
 	ask_question_jump_default_yes PrepareForTheDuelText, .ows_f9af
 	print_npc_text Text0581
 	set_dialog_npc NPC_STEVE
+	jump_if_event_false EVENT_GRANDMASTER_REMATCH, .normal_steve_duel
+	print_npc_text SteveRematchText
+	start_duel PRIZES_6, STEVE_REMATCH_DECK_ID, MUSIC_DUEL_THEME_3
+	quit_script_fully
+
+.normal_steve_duel
 	print_npc_text Text0582
 	start_duel PRIZES_6, LEGENDARY_ZAPDOS_DECK_ID, MUSIC_DUEL_THEME_3
 	quit_script_fully
@@ -458,6 +503,12 @@ Script_BeatSteve:
 	ask_question_jump_default_yes PrepareForTheDuelText, .ows_fa1b
 	print_npc_text Text058d
 	set_dialog_npc NPC_JACK
+	jump_if_event_false EVENT_GRANDMASTER_REMATCH, .normal_jack_duel
+	print_npc_text JackRematchText
+	start_duel PRIZES_6, ARTICUNO_REMATCH_DECK_ID, MUSIC_DUEL_THEME_3
+	quit_script_fully
+
+.normal_jack_duel
 	print_npc_text Text058e
 	start_duel PRIZES_6, LEGENDARY_ARTICUNO_DECK_ID, MUSIC_DUEL_THEME_3
 	quit_script_fully
@@ -511,6 +562,12 @@ Script_BeatJack:
 	zero_out_event_value EVENT_POKEMON_DOME_IN_MENU
 	print_npc_text Text0598
 	ask_question_jump_default_yes PrepareForTheDuelText, .ows_fa90
+	jump_if_event_false EVENT_GRANDMASTER_REMATCH, .normal_rod_duel
+	print_npc_text RodRematchText
+	start_duel PRIZES_6, ROD_REMATCH_DECK_ID, MUSIC_DUEL_THEME_3
+	quit_script_fully
+
+.normal_rod_duel
 	test_if_event_false EVENT_RECEIVED_LEGENDARY_CARDS
 	print_variable_npc_text Text059a, Text059b
 	start_duel PRIZES_6, LEGENDARY_DRAGONITE_DECK_ID, MUSIC_DUEL_THEME_3
@@ -536,6 +593,7 @@ Script_LostToRod:
 Script_BeatRod:
 	start_script
 	set_event EVENT_ROD_STATE, ROD_DEFEATED
+	jump_if_event_true EVENT_GRANDMASTER_REMATCH, .rematch_ending
 	jump_if_event_true EVENT_RECEIVED_LEGENDARY_CARDS, .ows_fad5
 	test_if_event_false EVENT_CHALLENGED_RONALD
 	print_variable_npc_text Text059f, Text05a0
@@ -605,6 +663,81 @@ Script_BeatRod:
 	open_menu
 	close_text_box
 	script_jump .ows_fb20
+
+; ending for the Grandmaster rematch
+.rematch_ending
+	print_npc_text RodRematchWonText
+	close_text_box
+	do_frames 40
+	print_npc_text RodRematchWhatsThisText
+	close_advanced_text_box
+	set_next_npc_and_script NPC_IMAKUNI, Script_ImakuniRematchEnter
+	end_script
+	ret
+
+
+; Imakuni crashes the Grandmaster rematch
+Script_ImakuniRematchEnter:
+	start_script
+	move_active_npc NPCMovement_fbd2
+	print_npc_text ImakuniRematchSingText
+	set_dialog_npc NPC_ROD
+	print_npc_text RodRematchWhoAreYouText
+	set_dialog_npc NPC_IMAKUNI
+	move_active_npc NPCMovement_fba8
+	print_npc_text ImakuniRematchChallengeText
+	script_jump Script_ImakuniRematchChooseDeck
+
+Script_ImakuniRematchChooseDeck:
+	start_script
+.choose_deck
+	zero_out_event_value EVENT_POKEMON_DOME_IN_MENU
+	set_dialog_npc NPC_ROD
+	print_npc_text Text05a9
+	ask_question_jump_default_yes PrepareForTheDuelText, .open_menu
+	set_dialog_npc NPC_IMAKUNI
+	print_npc_text ImakuniRematchDuelText
+	start_duel PRIZES_6, REMATCH_IMAKUNI_DECK_ID, MUSIC_IMAKUNI
+	quit_script_fully
+
+.open_menu
+	close_text_box
+	max_out_event_value EVENT_POKEMON_DOME_IN_MENU
+	open_menu
+	close_text_box
+	script_jump .choose_deck
+
+Script_BeatImakuniInPokemonDome:
+	start_script
+	print_npc_text ImakuniRematchLostText
+	close_text_box
+	play_sfx SFX_PSYCHIC
+	do_frames 30
+	set_active_npc_direction NORTH
+	unload_active_npc
+	set_next_npc_and_script NPC_ROD, Script_RodRematchFinalWords
+	end_script
+	ret
+
+Script_LostToImakuniInPokemonDome:
+	start_script
+	print_npc_text ImakuniRematchWonText
+	close_text_box
+; clear the rematch so that it can be accepted again from the doors
+	zero_out_event_value EVENT_GRANDMASTER_REMATCH
+	set_next_npc_and_script NPC_ROD, Script_LostToCourtney.ows_f950
+	end_script
+	ret
+
+Script_RodRematchFinalWords:
+	start_script
+	print_npc_text RodRematchFinalText
+	close_advanced_text_box
+	play_sfx SFX_POKEMON_DOME_DOORS
+	replace_map_blocks MAP_EVENT_HALL_OF_HONOR_DOOR
+	set_event EVENT_POKEMON_DOME_STATE, POKEMON_DOME_DEFEATED
+	max_out_event_value EVENT_HALL_OF_HONOR_DOORS_OPEN
+	print_text_quit_fully Text05a4
 
 Script_LostToRonald1InPokemonDome:
 	start_script

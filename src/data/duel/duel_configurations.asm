@@ -472,5 +472,37 @@ DeckIDDuelConfigurations:
 	tx DrMasonClassText ; rank
 	dw NULL ; element
 
+	db STEVE_REMATCH_DECK_ID ; deck ID
+	db STEVE_PIC ; NPC portrait
+	tx SteveNPCName ; name text ID
+	db PRIZES_6 ; number of prize cards
+	db MUSIC_DUEL_THEME_3 ; theme
+	tx GrandMasterText ; rank
+	dw NULL ; element
+
+	db COURTNEY_REMATCH_DECK_ID ; deck ID
+	db COURTNEY_PIC ; NPC portrait
+	tx CourtneyNPCName ; name text ID
+	db PRIZES_6 ; number of prize cards
+	db MUSIC_DUEL_THEME_3 ; theme
+	tx GrandMasterText ; rank
+	dw NULL ; element
+
+	db ARTICUNO_REMATCH_DECK_ID ; deck ID
+	db JACK_PIC ; NPC portrait
+	tx JackNPCName ; name text ID
+	db PRIZES_6 ; number of prize cards
+	db MUSIC_DUEL_THEME_3 ; theme
+	tx GrandMasterText ; rank
+	dw NULL ; element
+
+	db ROD_REMATCH_DECK_ID ; deck ID
+	db ROD_PIC ; NPC portrait
+	tx RodNPCName ; name text ID
+	db PRIZES_6 ; number of prize cards
+	db MUSIC_DUEL_THEME_3 ; theme
+	tx GrandMasterText ; rank
+	dw NULL ; element
+
 	assert_table_length NUM_AI_DECK_IDS
 	db -1 ; end

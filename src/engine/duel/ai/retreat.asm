@@ -6,6 +6,23 @@ AIDecideWhetherToRetreat:
 	or a
 	ret nz ; return no carry if flipped tails after trying to retreat while Confused
 	ld [wAIPlayEnergyCardForRetreat], a ; FALSE
+
+; in Courtney's rematch deck, never voluntarily retreat Chansey or Moltres,
+; since they are meant to stay in the Active spot and stall.
+	ld a, [wOpponentDeckID]
+	cp COURTNEY_REMATCH_DECK_ID
+	jr nz, .check_score
+	ld a, DUELVARS_ARENA_CARD
+	get_turn_duelist_var
+	call _GetCardIDFromDeckIndex
+	cp CHANSEY
+	jp z, .no_voluntary_retreat
+	cp MOLTRES_LV35
+	jp z, .no_voluntary_retreat
+	cp MOLTRES_LV37
+	jp z, .no_voluntary_retreat
+
+.check_score
 	call LoadDefendingPokemonColorWRAndPrizeCards
 	ld a, $80 ; initial retreat score
 	ld [wAIScore], a
@@ -46,15 +63,34 @@ AIDecideWhetherToRetreat:
 	call z, AIDiscourage ; subtract 35 if on last prize
 
 .active_cant_ko_1
-; increase the score by 2 if the Defending Pokémon can KO the AI's Active Pokémon.
+; if the Defending Pokémon can KO the AI's Active Pokémon:
+; - greatly increase the score if the Player is on their last Prize card,
+;   so that the AI tries to switch out instead of losing the duel;
+; - decrease the score if the Active Pokémon can still attack,
+;   since dealing damage is generally preferable to switching out;
+; - otherwise increase the score slightly.
 	call CheckIfDefendingPokemonCanKnockOut
 	jr nc, .defending_cant_ko
+	ld a, [wAIPlayerPrizeCount]
+	dec a ; cp 1
+	jr nz, .check_active_can_attack
+	ld a, 50
+	call AIEncourage
+	jr .defending_cant_ko
+.check_active_can_attack
+	call CheckIfActivePokemonCanUseAnyNonResidualAttack
+	jr c, .active_can_attack
 	ld a, 2
 	call AIEncourage
+	jr .check_can_attach_energy
+.active_can_attack
+	ld a, 10
+	call AIDiscourage
 
 ; if using a boss deck and the Player only has 1 remaining Prize card,
 ; then allow the AI to attach an Energy card from its hand
 ; to the Active Pokémon in order to pay its Retreat Cost.
+.check_can_attach_energy
 	call CheckIfNotABossDeckID
 	jr c, .check_resistance_1
 	ld a, [wAIPlayerPrizeCount]
@@ -319,6 +355,13 @@ AIDecideWhetherToRetreat:
 	; -2 to score if Retreat Cost > 2
 	inc b
 .exactly_two
+; increase the penalty by 2 if there's no Switch card in the hand.
+	ld a, SWITCH
+	farcall LookForCardIDInHand
+	jr nc, .discourage_retreat_cost ; Switch is in the hand
+	inc b
+	inc b
+.discourage_retreat_cost
 	ld a, b
 	call AIDiscourage
 
@@ -376,6 +419,10 @@ AIDecideWhetherToRetreat:
 	ld a, [wAIScore]
 	cp 131
 	ccf
+	ret
+
+.no_voluntary_retreat
+	or a
 	ret
 
 ; set carry regardless if the Active Pokémon is
@@ -466,13 +513,13 @@ AIDecideBenchPokemonToSwitchTo:
 	ld a, 50 ; this Pokémon's initial score
 	ld [wAIScore], a
 
-; increase this Pokémon's score by 10 if it can KO the Defending Pokémon.
+; increase this Pokémon's score by 40 if it can KO the Defending Pokémon.
 ; add another 10 to the score if the AI has only 1 Prize card remaining.
 	call CheckIfAnyAttackKnocksOutDefendingCard
 	jr nc, .check_can_use_atks
 	call CheckIfSelectedAttackIsUnusable
 	jr c, .check_can_use_atks
-	ld a, 10
+	ld a, 40
 	call AIEncourage
 	ld a, [wAIRetreatFlags]
 	or %00000001
@@ -561,13 +608,13 @@ AIDecideBenchPokemonToSwitchTo:
 	ld a, 2
 	call nz, AIDiscourage ; subtract 2 if it will be affected by Resistance
 
-; increase this Pokémon's score by 2 if it has a Resistance to the Defending Pokémon's type.
+; increase this Pokémon's score by 15 if it has a Resistance to the Defending Pokémon's type.
 	ld a, [wAIPlayerColor]
 	ld c, a
 	ld a, [wLoadedCard1Resistance]
 	and c
-	ld a, 2
-	call nz, AIEncourage ; add 2 if it has a useful Resistance
+	ld a, 15
+	call nz, AIEncourage ; add 15 if it has a useful Resistance
 
 ; decrease this Pokémon's score by 3 if it has a Weakness to the Defending Pokémon's type.
 	ld a, [wLoadedCard1Weakness]
@@ -575,13 +622,27 @@ AIDecideBenchPokemonToSwitchTo:
 	ld a, 3
 	call nz, AIDiscourage ; subtract 3 if it has a problematic Weakness
 
+; increase this Pokémon's score by 10 if it has a Pokémon Power.
+	ld a, [wLoadedCard1Atk1Category]
+	cp POKEMON_POWER
+	jr nz, .check_retreat_cost
+	ld a, 10
+	call AIEncourage
+
 ; increase this Pokémon's score if its Retreat Cost < 2.
 ; decrease this Pokémon's score if its Retreat Cost > 2.
+.check_retreat_cost
 	call GetPlayAreaCardRetreatCost
 	cp 2
 	jr c, .one_or_none
 	ld a, 1
 	call nz, AIDiscourage ; subtract 1 if Retreat Cost is more than 2
+; subtract 2 more if there's no Switch card in the hand.
+	ld a, SWITCH
+	farcall LookForCardIDInHand
+	jr nc, .check_player_prize_count ; Switch is in the hand
+	ld a, 2
+	call AIDiscourage
 	jr .check_player_prize_count
 .one_or_none
 	ld a, 1

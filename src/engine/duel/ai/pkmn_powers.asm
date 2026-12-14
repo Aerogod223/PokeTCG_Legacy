@@ -300,139 +300,67 @@ HandleAIBuzzap:
 	scf
 	ret
 
-; decides whether Buzzap's 2 Energy would let the Active Pokémon attack.
-; Buzzap is deferred while an Energy card from the hand can still be attached.
+; decides the Energy type to turn Electrode into with Buzzap.
+; Buzzap is used immediately, unless it would knock out the AI's last Pokémon
+; or the AI is on its last Prize card.
 ; output:
 ;	carry = set:  if Buzzap should be used
 ;	a = Energy type to turn Electrode into (never COLORLESS)
 AIDecideBuzzapEnergyType:
-	ld a, [wAlreadyPlayedEnergy]
-	or a
-	jr nz, .check_attacks
-	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
+; don't use Buzzap if Electrode is the AI's last Pokémon.
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
 	get_turn_duelist_var
-	or a
-	jr z, .check_attacks
-	ld b, a
-	ld l, DUELVARS_HAND
-.loop_hand
-	ld a, [hli]
-	call GetCardTypeFromDeckIndex_SaveDE
-	and TYPE_ENERGY
-	ret nz ; no carry
-	dec b
-	jr nz, .loop_hand
-
-.check_attacks
-	ld e, SECOND_ATTACK
-	call .TryAttack
-	ret c
-	or a
-	ret z ; second attack is already usable
-	ld e, FIRST_ATTACK_OR_PKMN_POWER
-	call .TryAttack
-	ret c
-	or a ; no carry
+	dec a
+	jr nz, .check_prizes
+	or a ; clear carry
 	ret
 
-; input:
-;	e = attack index
-; output:
-;	carry = set:  if Buzzap makes this attack usable (a = Energy type)
-;	a = 0:  if the attack is already usable
-;	a = 1:  if the attack can't be made usable with Buzzap
-.TryAttack
-	push de
-	ld e, PLAY_AREA_ARENA
+; don't use Buzzap if the AI is on its last Prize card.
+.check_prizes
+	call CountPrizes
+	dec a
+	jr nz, .choose_type
+	or a ; clear carry
+	ret
+
+.choose_type
+; prefer the type of Energy already attached to the Active Pokémon.
+	xor a ; PLAY_AREA_ARENA
+	ldh [hTempPlayAreaLocation_ff9d], a
+	ld e, a
 	call GetPlayAreaCardAttachedEnergies
-	call HandleEnergyBurn
-	ld a, DUELVARS_ARENA_CARD
-	get_turn_duelist_var
-	pop de
-	ld d, a
-	bank1call _CheckIfEnoughEnergiesToAttack
-	jr c, .not_usable
-	xor a
-	ret
-.not_usable
-	ld hl, wLoadedCard1Atk1Name
-	ld bc, wLoadedCard1Atk1EnergyCost
-	ld a, e
-	or a
-	jr z, .got_attack
-	ld hl, wLoadedCard1Atk2Name
-	ld bc, wLoadedCard1Atk2EnergyCost
-.got_attack
-	ld a, [hli]
-	or [hl]
-	jr z, .cannot_help
-	ld hl, CARD_DATA_ATTACK1_CATEGORY - CARD_DATA_ATTACK1_ENERGY_COST
-	add hl, bc
-	ld a, [hl]
-	cp POKEMON_POWER
-	jr z, .cannot_help
-
-; pick the first colored type whose requirement isn't met yet
-	ld h, b
-	ld l, c
-	push de
-	ld de, wAttachedEnergies
+	ld hl, wAttachedEnergies
 	ld b, FIRE
-.loop_type
-	ld a, [hl]
-	bit 0, b
-	jr nz, .got_nybble
-	swap a
-.got_nybble
-	and $f
-	ld c, a
-	ld a, [de]
+	ld c, 0 ; highest amount of Energy found so far
+	ld d, 0 ; type with the highest amount so far
+.loop_attached
+	ld a, [hli]
 	cp c
-	jr c, .found_type
-	inc de
-	bit 0, b
-	jr z, .same_byte
-	inc hl
-.same_byte
+	jr c, .next_type
+	jr z, .next_type
+	ld c, a
+	ld d, b
+.next_type
 	inc b
 	ld a, b
-	cp NUM_COLORED_TYPES
-	jr c, .loop_type
-; only Colorless Energy is missing
+	cp COLORLESS
+	jr c, .loop_attached
+	ld a, c
+	or a
+	jr z, .use_card_type
+	ld a, d
+	scf
+	ret
+
+; no colored Energy is attached, so use the Active Pokémon's own type.
+.use_card_type
 	xor a ; PLAY_AREA_ARENA
 	call GetPlayAreaCardColor
 	cp COLORLESS
-	jr c, .simulate
+	jr c, .got_type
 	ld a, LIGHTNING
-	jr .simulate
-.found_type
-	ld a, b
-.simulate
-	pop de
-	ld b, a
-	ld hl, wAttachedEnergies
-	add l
-	ld l, a
-	jr nc, .no_carry
-	inc h
-.no_carry
-	ld a, [hl]
-	add 2
-	ld [hl], a
-	ld hl, wTotalAttachedEnergies
-	ld a, [hl]
-	add 2
-	ld [hl], a
-	push bc
-	bank1call _CheckIfEnoughEnergiesToAttack
-	pop bc
-	jr c, .cannot_help
-	ld a, b
+.got_type
 	scf
-	ret
-.cannot_help
-	ld a, 1
-	or a
 	ret
 
 HandleAISolarPower:

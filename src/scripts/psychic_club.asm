@@ -166,6 +166,7 @@ Script_LostToMurray:
 .rematch_reward
 	give_booster_packs BOOSTER_LABORATORY_PSYCHIC, NO_BOOSTER, NO_BOOSTER
 	give_card MURRAY_WEEZING
+	show_card_received_screen MURRAY_WEEZING
 	print_npc_text Text068a
 	quit_script_fully
 

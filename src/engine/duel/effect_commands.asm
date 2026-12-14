@@ -549,8 +549,6 @@ EachNidoking20MoreDamageEffectCommands:
 LeekSlapEffectCommands:
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, LeekSlap_OncePerDuelCheck
 	dbw EFFECTCMDTYPE_DISCARD_ENERGY, LeekSlap_SetUsedThisDuelFlag
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, NoDamage50PercentEffect
-	dbw EFFECTCMDTYPE_AI, FlipFor30_AIEffect
 	db  $00
 
 FlipFor30EffectCommands:
@@ -621,6 +619,21 @@ Flip2For30EffectCommands:
 Flip2For40EffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Flip2For40_MultiplierEffect
 	dbw EFFECTCMDTYPE_AI, FlipFor80_AIEffect
+	db  $00
+
+Flip2For50EffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Flip2For50_MultiplierEffect
+	dbw EFFECTCMDTYPE_AI, FlipFor100_AIEffect
+	db  $00
+
+Flip3For30EffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Flip3For30_MultiplierEffect
+	dbw EFFECTCMDTYPE_AI, FlipFor90_AIEffect
+	db  $00
+
+Flip3For40EffectCommands:
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Flip3For40_MultiplierEffect
+	dbw EFFECTCMDTYPE_AI, FlipFor120_AIEffect
 	db  $00
 
 Flip3For40SelfConfusionEffectCommands:

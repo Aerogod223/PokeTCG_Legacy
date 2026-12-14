@@ -408,6 +408,8 @@ PokemonDomeNPCS:
 	dw Preload_Rod
 	db NPC_RONALD1, $1e, $00, SOUTH
 	dw Preload_Ronald1InPokemonDome
+	db NPC_IMAKUNI, $1e, $00, SOUTH
+	dw Preload_ImakuniInPokemonDome
 	db $00
 
 HallOfHonorNPCS:

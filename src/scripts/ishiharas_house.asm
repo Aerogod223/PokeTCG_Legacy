@@ -1,3 +1,14 @@
+IshiharasHouseLoadMap:
+	start_script
+	jump_if_event_false EVENT_RECEIVED_LEGENDARY_CARDS, .done
+; restart the trade sequence once it has been completed,
+; so that the trades can be done endlessly.
+	jump_if_event_less_than EVENT_ISHIHARA_TRADE_STATE, ISHIHARA_TRADES_COMPLETE, .done
+	set_event EVENT_ISHIHARA_TRADE_STATE, ISHIHARA_TRADE_1_RUMORED
+.done
+	end_script
+	ret
+
 IshiharasHouseAfterDuel:
 	ld hl, .after_duel_table
 	jp FindEndOfDuelScript

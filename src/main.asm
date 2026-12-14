@@ -126,6 +126,7 @@ SECTION "Bank 7", ROMX
 INCLUDE "engine/overworld/warp.asm"
 INCLUDE "engine/overworld/load_map_header.asm"
 INCLUDE "engine/overworld/npc_core.asm"
+INCLUDE "engine/overworld/pc_menu.asm"
 INCLUDE "engine/masters_beaten_list.asm"
 ;INCLUDE "engine/debug_sprites.asm"
 

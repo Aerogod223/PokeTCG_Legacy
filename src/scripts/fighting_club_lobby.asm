@@ -72,7 +72,15 @@ Script_Man1:
 	print_text_quit_fully Man1GaveCardText
 
 .ows_dce8
-	print_text_quit_fully Man1GaveAllCardsText
+	print_text Man1GaveAllCardsText
+; reset the sequence so that the player can do it over and over again.
+	zero_out_event_value EVENT_MAN1_GIFT_SEQUENCE_STATE
+	zero_out_event_value EVENT_MAN1_GIFTED_CARD_FLAGS
+	zero_out_event_value EVENT_MAN1_REQUESTED_CARD_ID
+	zero_out_event_value EVENT_MAN1_TALKED
+	zero_out_event_value EVENT_MAN1_WAITING_FOR_CARD
+	zero_out_event_value EVENT_TEMP_GIFTED_TO_MAN1
+	quit_script_fully
 
 Preload_ImakuniInFightingClubLobby:
 	get_event_value EVENT_ALL_CARDS_COLLECTED
@@ -114,15 +122,9 @@ Script_Imakuni:
 
 .start_duel
 	jump_if_event_false EVENT_ALL_CARDS_COLLECTED, .normal_duel
-	jump_if_event_greater_or_equal EVENT_RONALD_POKEMON_DOME_STATE, RONALD_DEFEATED, .rematch_duel
 .normal_duel
 	print_npc_text ImakuniDuelStartText
 	start_duel PRIZES_6, IMAKUNI_DECK_ID, MUSIC_IMAKUNI
-	quit_script_fully
-
-.rematch_duel
-	print_npc_text ImakuniDuelStartText
-	start_duel PRIZES_6, REMATCH_IMAKUNI_DECK_ID, MUSIC_IMAKUNI
 	quit_script_fully
 
 Script_BeatImakuni:

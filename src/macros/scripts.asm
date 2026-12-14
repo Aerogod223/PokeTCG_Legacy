@@ -23,7 +23,7 @@ ENDM
 	const ScriptCommand_GiveCard_index                                       ; $0f
 	const ScriptCommand_TakeCard_index                                       ; $10
 	const ScriptCommand_JumpIfAnyEnergyCardsInCollection_index               ; $11
-	const ScriptCommand_RemoveAllEnergyCardsFromCollection_index             ; $12
+	const ScriptCommand_RemoveAllFireEnergyFromCollection_index             ; $12
 	const ScriptCommand_JumpIfEnoughCardsOwned_index                         ; $13
 	const ScriptCommand_JumpBasedOnFightingClubPupilStatus_index             ; $14
 	const ScriptCommand_SetActiveNPCDirection_index                          ; $15
@@ -235,9 +235,9 @@ MACRO jump_if_any_energy_cards_in_collection
 	dw \1 ; script label
 ENDM
 
-; Removes all of the player's energy cards from their collection
-MACRO remove_all_energy_cards_from_collection
-	run_command ScriptCommand_RemoveAllEnergyCardsFromCollection
+; Removes all of the player's Fire Energy cards from their collection
+MACRO remove_all_fire_energy_from_collection
+	run_command ScriptCommand_RemoveAllFireEnergyFromCollection
 ENDM
 
 ; Jumps to a given script position if the player owns enough cards

@@ -167,12 +167,12 @@ Script_Lad2:
 	quit_script_fully
 
 .ows_ee4a
-	jump_if_any_energy_cards_in_collection .ows_ee51
+	jump_if_card_in_collection FIRE_ENERGY, .ows_ee51
 	print_npc_text Text069f
 	quit_script_fully
 
 .ows_ee51
-	remove_all_energy_cards_from_collection
+	remove_all_fire_energy_from_collection
 	print_text Text06a0
 	print_npc_text Text06a1
 	set_event EVENT_LAD2_STATE, LAD2_SLOWPOKE_AVAILABLE

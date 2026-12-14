@@ -120,6 +120,10 @@ Script_Ken:
 
 Script_BeatKen:
 	start_script
+; beating Ken resets the Fire Energy trade in the lobby.
+	jump_if_event_not_equal EVENT_LAD2_STATE, LAD2_SLOWPOKE_GONE, .skip_lad2_reset
+	zero_out_event_value EVENT_LAD2_STATE
+.skip_lad2_reset
 	print_npc_text Text06c1
 	jump_if_event_true EVENT_BEAT_KEN, .give_booster_packs
 	max_out_event_value EVENT_BEAT_KEN
@@ -135,6 +139,7 @@ Script_BeatKen:
 .rematch_reward
 	give_booster_packs BOOSTER_MYSTERY_NEUTRAL, NO_BOOSTER, NO_BOOSTER
 	give_card KEN_RAPIDASH
+	show_card_received_screen KEN_RAPIDASH
 	print_npc_text Text06c3
 	quit_script_fully
 

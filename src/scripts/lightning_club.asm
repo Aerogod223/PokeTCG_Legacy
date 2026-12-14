@@ -221,6 +221,7 @@ Script_LostToIsaac:
 .rematch_reward
 	give_booster_packs BOOSTER_MYSTERY_LIGHTNING_COLORLESS, NO_BOOSTER, NO_BOOSTER
 	give_card ISSAC_MAGNETON
+	show_card_received_screen ISSAC_MAGNETON
 	print_npc_text Text0640
 	quit_script_fully
 

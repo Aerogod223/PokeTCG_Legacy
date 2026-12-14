@@ -133,6 +133,7 @@ Script_LostToRick:
 .rematch_reward
 	give_booster_packs BOOSTER_LABORATORY_GRASS, NO_BOOSTER, NO_BOOSTER
 	give_card RICK_GENGAR
+	show_card_received_screen RICK_GENGAR
 	print_npc_text Text076a
 	quit_script_fully
 

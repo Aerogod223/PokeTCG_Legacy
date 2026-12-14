@@ -851,10 +851,10 @@ AIPlay_GustOfWind:
 ; or if its Active Pokémon can only use a residual attack, or if it might
 ; KO the Defending Pokémon this turn, or if its Active Pokémon has Psywave/Psychic.
 ; if none of these are true, then it tries to target a Benched Pokémon that can be KO'd,
-; then a Benched Pokémon that has a relevant Weakness, then a Benched Pokémon that
-; has no attached Energy, and finally whichever Benched Pokémon has the least amount of HP.
-; Benched Pokémon that the AI's Active Pokémon wouldn't be able to damage are ignored,
-; and the logic stops after the Weakness checks if the AI can damage the Defending Pokémon.
+; then a Benched Pokémon that has a relevant Weakness, and finally a Benched Pokémon
+; that has no attached Energy. Benched Pokémon that the AI's Active Pokémon wouldn't be
+; able to damage are ignored, and the logic stops after the Weakness checks if the AI can
+; damage the Defending Pokémon.
 ; output:
 ;	a = play area location offset of the chosen Pokemon on the Player's Bench
 ;	carry = set:  if the AI decided to play Gust of Wind
@@ -895,39 +895,30 @@ AIDecide_GustOfWind:
 ; AI's Active Pokémon, then play Gust of Wind targeting that Pokémon.
 	call FindBenchCardToKnockOut
 	ret c
-	call FindBenchCardToTrap
-	ret c
 
-	xor a ; PLAY_AREA_ARENA
-	farcall CheckIfCanDamageDefendingPokemon
-	jr nc, .check_bench_energy ; skip ahead if Active can't damage Defending
-
-; decide to play Gust of Wind if there's a Pokémon on the Player's Bench that
-; has Weakness to the AI's Active Pokémon and that the Active Pokémon can damage,
-; but only if the Defending Pokémon doesn't already meet those requirements.
-	call GetArenaCardColor
-	call TranslateColorToWR
-	ld b, a
-	rst SwapTurn
-	call GetArenaCardWeakness
-	rst SwapTurn
-	and b
-	jr z, FindBenchCardWithWeakness
-	; Defending Pokémon has a relevant Weakness and can be damaged, so return no carry
-	ret
-
-; being here means the AI's Active Pokémon cannot damage the Player's Active Pokémon.
-.check_bench_energy
-; check if there is a Pokémon on the Player's Bench that has Weakness
+; next, check if there is a Pokémon on the Player's Bench that has Weakness
 ; to the AI's Active Pokémon and that the Active Pokémon can damage.
 ; if there is, then play Gust of Wind targeting that Pokémon.
 	call GetArenaCardColor
 	call TranslateColorToWR
 	ld b, a
+
+; don't play Gust of Wind if the Defending Pokémon already has that Weakness
+; and the AI's Active Pokémon can damage it.
+	xor a ; PLAY_AREA_ARENA
+	farcall CheckIfCanDamageDefendingPokemon
+	jr nc, .check_bench_energy
+	rst SwapTurn
+	call GetArenaCardWeakness
+	rst SwapTurn
+	and b
+	ret nz
+
+.check_bench_energy
 	call FindBenchCardWithWeakness
 	ret c
 
-; next, check if there is a Pokémon on the Player's Bench that
+; finally, check if there is a Pokémon on the Player's Bench that
 ; has no attached Energy cards and that the Active Pokémon can damage.
 ; if there is, then play Gust of Wind targeting that Pokémon.
 	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
@@ -938,7 +929,7 @@ AIDecide_GustOfWind:
 .loop_1
 	inc e
 	dec d
-	jr z, .check_bench_hp
+	jr z, .no_target
 	rst SwapTurn
 	call GetPlayAreaCardAttachedEnergies
 	rst SwapTurn
@@ -950,47 +941,8 @@ AIDecide_GustOfWind:
 	ld a, e
 	scf
 	ret
-
-; finally, check if the AI's Active Pokémon can damage any of the Player's Benched Pokémon.
-; if any are found, play Gust of Wind targeting whichever of those Pokémon has the least HP.
-.check_bench_hp
-	ld a, $ff
-	ld [wce06], a
-	xor a
-	ld [wce08], a
-	ld e, a ; PLAY_AREA_ARENA
-	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
-	call GetNonTurnDuelistVariable
-	ld d, a
-
-; find the Benched Pokémon with the least amount of available HP
-.loop_2
-	inc e
-	dec d
-	jr z, .check_found
-	ld a, e
-	add DUELVARS_ARENA_CARD_HP
-	ld l, a
-	ld b, [hl]
-	ld a, [wce06]
-	inc b ; add 1 so carry will be set if this HP value is equal to the stored one
-	cp b
-	jr c, .loop_2
-	call CheckIfCanDamageBenchedCard
-	jr nc, .loop_2
-	dec b ; subtract the 1 that was added earlier
-	ld a, b
-	ld [wce06], a
-	ld a, e
-	ld [wce08], a
-	jr .loop_2
-
-.check_found
-	ld a, [wce08]
+.no_target
 	or a
-	ret z ; return no carry if no suitable Pokémon was found
-	; a Pokémon was found, so return carry with its play area location in a
-	scf
 	ret
 
 
@@ -1368,7 +1320,14 @@ AIDecide_DevolutionSpray:
 	get_turn_duelist_var
 	call _GetCardIDFromDeckIndex
 	cp RICK_GENGAR
-	jr z, .check_target
+	jr nz, .check_dragonite
+; only devolve Gengar if it can evolve back immediately,
+; so that its Sinister Shadow power triggers again.
+	ld a, RICK_GENGAR
+	farcall LookForCardIDInHand
+	jr c, .next ; skip if Gengar isn't in the hand
+	jr .check_target
+.check_dragonite
 	cp DRAGONITE_LV41
 	jr nz, .next
 	push bc
@@ -2058,10 +2017,20 @@ AIPlay_ProfessorOak:
 ; output:
 ;	carry = set:  if the AI decided to play Professor Oak
 AIDecide_ProfessorOak:
-; don't play Professor Oak if there are fewer than 7 cards left in the AI's deck.
+; don't play a second Professor Oak in the same turn,
+; except against Steve in his rematch.
+	ld a, [wPreviousAIFlags]
+	and AI_FLAG_USED_PROFESSOR_OAK
+	jr z, .check_cards_deck_count
+	ld a, [wOpponentDeckID]
+	cp STEVE_REMATCH_DECK_ID
+	ret nz
+
+.check_cards_deck_count
+; don't play Professor Oak unless there are at least 19 cards left in the AI's deck.
 	ld a, DUELVARS_NUMBER_OF_CARDS_NOT_IN_DECK
 	get_turn_duelist_var
-	cp DECK_SIZE - 6
+	cp DECK_SIZE - 18
 	ret nc
 
 ; handle some decks differently.
@@ -2075,12 +2044,7 @@ AIDecide_ProfessorOak:
 	cp REMATCH_WONDERS_OF_SCIENCE_DECK_ID
 	jp z, .HandleWondersOfScienceDeck
 
-; don't play Professor Oak if there are fewer than 15 cards left in the AI's deck.
 .check_cards_deck
-	ld a, [hl]
-	cp DECK_SIZE - 14
-	ret nc
-
 ; initialize the score for playing Professor Oak.
 	ld a, 30
 	ld [wce06], a
@@ -3536,6 +3500,8 @@ AIDecide_ScoopUp:
 	jr z, .HandleLegendaryArticuno
 	cp LEGENDARY_RONALD_DECK_ID
 	jp z, .HandleLegendaryRonald
+	cp STEVE_REMATCH_DECK_ID
+	jp z, .HandleSteveRematch
 
 ; don't play Scoop Up if the AI's Active Pokémon could KO the Defending Pokémon this turn.
 	farcall CheckIfActiveWillNotBeAbleToKODefending
@@ -3658,6 +3624,56 @@ AIDecide_ScoopUp:
 	ld a, -1
 	ld [wce1a], a
 	ld a, e
+	ret
+
+
+; this deck uses Scoop Up on ZapdosLv68 so that it can be replayed,
+; triggering Peal of Thunder again.
+.HandleSteveRematch
+; don't play Scoop Up unless the AI has at least 2 Pokémon in play.
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	get_turn_duelist_var
+	cp 2
+	ccf
+	ret nc
+
+; don't play Scoop Up unless Pokémon Powers can be used.
+	call CheckIfPkmnPowersAreCurrentlyDisabled
+	ccf
+	ret nc
+
+; look for ZapdosLv68 on the Bench.
+	ld a, ZAPDOS_LV68
+	ld b, PLAY_AREA_BENCH_1
+	call LookForCardIDInPlayArea_Bank8
+	jr c, .zapdos_bench
+
+; check if ZapdosLv68 is the Active Pokémon.
+	ld a, DUELVARS_ARENA_CARD
+	get_turn_duelist_var
+	call _GetCardIDFromDeckIndex
+	cp ZAPDOS_LV68
+	jr z, .zapdos_active
+	or a
+	ret
+
+.zapdos_active
+; ZapdosLv68 is the Active Pokémon, so pick a Benched Pokémon to switch to.
+	farcall AIDecideBenchPokemonToSwitchTo
+	ccf
+	ret nc
+	ld [wce1a], a
+	xor a ; PLAY_AREA_ARENA
+	scf
+	ret
+
+.zapdos_bench
+; ZapdosLv68 is on the Bench, so there's no need to switch.
+	ld e, a
+	ld a, -1
+	ld [wce1a], a
+	ld a, e
+	scf
 	ret
 
 ; this deck will use Scoop Up on a Benched ArticunoLv37, ZapdosLv68 or MoltresLv37
@@ -4775,6 +4791,18 @@ AIDecide_ComputerSearch:
 	cp 3
 	jr c, .no_carry
 
+; if the AI has 4 or fewer cards in hand, search for a Professor Oak card,
+; but only if there are at least 19 cards left in the AI's deck.
+	cp 5
+	jr nc, .check_deck_id
+	ld a, DUELVARS_NUMBER_OF_CARDS_NOT_IN_DECK
+	get_turn_duelist_var
+	cp DECK_SIZE - 18
+	jr nc, .check_deck_id
+	call .LookForProfessorOak
+	ret c
+
+.check_deck_id
 ; use the opponent's Deck ID to switch to the correct subroutine.
 	ld a, [wOpponentDeckID]
 	cp ROCK_CRUSHER_DECK_ID
@@ -4794,6 +4822,50 @@ AIDecide_ComputerSearch:
 
 .no_carry
 	or a
+	ret
+
+; looks for a Professor Oak card in the AI's deck and, if found,
+; picks 2 cards from the hand to discard for Computer Search.
+; output:
+;	a = deck index of the Professor Oak card in the deck (0-59)
+;	[wce1a] = card ID of the first card to discard from the hand
+;	[wce1b] = card ID of the second card to discard from the hand
+;	carry = set:  if the AI decided to play Computer Search
+.LookForProfessorOak
+; don't search for Professor Oak if there's already one in the hand.
+	ld a, PROFESSOR_OAK
+	farcall LookForCardIDInHand
+	jr c, .not_in_hand
+	or a ; clear carry
+	ret
+.not_in_hand
+
+	ld e, PROFESSOR_OAK
+	ld a, CARD_LOCATION_DECK
+	call LookForCardIDInLocation_Bank8
+	ret nc
+	ld [wce06], a
+	call CreateHandCardList
+	ld hl, wDuelTempList
+	ld de, wce1a
+	ld b, 2
+	ld a, [wAITrainerCardToPlay]
+	ld c, a
+.loop_hand
+	ld a, [hli]
+	cp $ff
+	ret z ; return no carry if there are no more cards in the hand to check
+	cp c
+	jr z, .loop_hand ; skip this card if it's the Trainer card that's being decided
+	call _GetCardIDFromDeckIndex
+	cp PROFESSOR_OAK
+	jr z, .loop_hand ; skip Professor Oak
+	ld [de], a
+	inc de
+	dec b
+	jr nz, .loop_hand
+	ld a, [wce06]
+	scf
 	ret
 
 

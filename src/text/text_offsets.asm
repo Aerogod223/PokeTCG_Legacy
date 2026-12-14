@@ -471,6 +471,10 @@ TextOffsets::
 	textpointer FireChargeDeckName                                 ; 0x01ed
 	textpointer LegendaryMoltresDeckName                           ; 0x01ee
 	textpointer LegendaryZapdosDeckName                            ; 0x01ef
+	textpointer SteveRematchDeckName                            ; 0x01f0
+	textpointer CourtneyRematchDeckName                          ; 0x01f1
+	textpointer ArticunoRematchDeckName                          ; 0x01f2
+	textpointer RodRematchDeckName                               ; 0x01f3
 	textpointer LegendaryArticunoDeckName                          ; 0x01f0
 	textpointer LegendaryDragoniteDeckName                         ; 0x01f1
 	textpointer ImRonaldDeckName                                   ; 0x01f2
@@ -3124,4 +3128,27 @@ TextOffsets::
 	textpointer AeroSnorlaxDescription
 	textpointer ZachEeveeDescription
 	textpointer KarlosPoliwrathDescription
+	textpointer GrandmasterRematchOfferText
+	textpointer GrandmasterRematchQuestionText
+	textpointer CourtneyRematchText
+	textpointer SteveRematchText
+	textpointer JackRematchText
+	textpointer RodRematchText
+	textpointer RodRematchWonText
+	textpointer RodRematchWhatsThisText
+	textpointer ImakuniRematchSingText
+	textpointer RodRematchWhoAreYouText
+	textpointer ImakuniRematchChallengeText
+	textpointer ImakuniRematchDuelText
+	textpointer ImakuniRematchLostText
+	textpointer ImakuniRematchWonText
+	textpointer RodRematchFinalText
+	textpointer ImakuniMewtwoText
+	textpointer TripleAttackX30Description
+	textpointer TripleAttackX40Description
+	textpointer DoubleAttackX50Description
+	textpointer EnergyCurrentName
+	textpointer EnergyCurrentDescription
+	textpointer PowerfulAmnesiaName
+	textpointer PkmnPowerOnlyWhenActiveText
 	textpointer ImakunisMewtwoDescription

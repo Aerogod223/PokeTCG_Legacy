@@ -60,11 +60,11 @@ Script_Lass2:
 	print_text_quit_fully Text06ee
 
 .ows_e648
-	jump_if_card_owned ODDISH, .ows_e64f
+	jump_if_card_owned CHARIZARD, .ows_e64f
 	print_text_quit_fully Text06ef
 
 .ows_e64f
-	jump_if_card_in_collection ODDISH, .ows_e656
+	jump_if_card_in_collection CHARIZARD, .ows_e656
 	print_text_quit_fully Text06f0
 
 .ows_e656
@@ -72,9 +72,9 @@ Script_Lass2:
 	set_event EVENT_LASS2_TRADE_STATE, LASS2_TRADE_2_AVAILABLE
 	print_npc_text Text06f1
 	print_text Text06f2
-	take_card ODDISH
-	give_card VILEPLUME
-	show_card_received_screen VILEPLUME
+	take_card CHARIZARD
+	give_card BLASTOISE
+	show_card_received_screen BLASTOISE
 	print_text_quit_fully Text06f3
 
 .ows_e66a
@@ -85,11 +85,11 @@ Script_Lass2:
 	print_text_quit_fully Text06f6
 
 .ows_e67f
-	jump_if_card_owned CLEFAIRY, .ows_e686
+	jump_if_card_owned VENUSAUR_LV67, .ows_e686
 	print_text_quit_fully Text06f7
 
 .ows_e686
-	jump_if_card_in_collection CLEFAIRY, .ows_e68d
+	jump_if_card_in_collection VENUSAUR_LV67, .ows_e68d
 	print_text_quit_fully Text06f8
 
 .ows_e68d
@@ -97,9 +97,9 @@ Script_Lass2:
 	set_event EVENT_LASS2_TRADE_STATE, LASS2_TRADE_3_AVAILABLE
 	print_npc_text Text06f9
 	print_text Text06fa
-	take_card CLEFAIRY
-	give_card PIKACHU_LV16
-	show_card_received_screen PIKACHU_LV16
+	take_card VENUSAUR_LV67
+	give_card CHARIZARD
+	show_card_received_screen CHARIZARD
 	print_text_quit_fully Text06f3
 
 .ows_e6a1
@@ -110,11 +110,11 @@ Script_Lass2:
 	print_text_quit_fully Text06fd
 
 .ows_e6b6
-	jump_if_card_owned CHARIZARD, .ows_e6bd
+	jump_if_card_owned BLASTOISE, .ows_e6bd
 	print_text_quit_fully Text06fe
 
 .ows_e6bd
-	jump_if_card_in_collection CHARIZARD, .ows_e6c4
+	jump_if_card_in_collection BLASTOISE, .ows_e6c4
 	print_text_quit_fully Text06ff
 
 .ows_e6c4
@@ -122,9 +122,9 @@ Script_Lass2:
 	set_event EVENT_LASS2_TRADE_STATE, LASS2_TRADES_COMPLETE
 	print_npc_text Text0700
 	print_text Text0701
-	take_card CHARIZARD
-	give_card BLASTOISE
-	show_card_received_screen BLASTOISE
+	take_card BLASTOISE
+	give_card VENUSAUR_LV67
+	show_card_received_screen VENUSAUR_LV67
 	print_text_quit_fully Text06f3
 
 .postgame

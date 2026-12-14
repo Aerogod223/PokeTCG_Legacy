@@ -573,7 +573,7 @@ AISelectSpecialAttackParameters:
 
 
 ; if the selected attack is Energy Absorption, select up to two Energy cards in the discard pile.
-; carry is only set if there's a Psychic Energy in the discard pile to use for the first selection. 
+; carry is only set if there's a suitable Energy card in the discard pile to use for the first selection. 
 .EnergyAbsorption
 	ld a, [wSelectedAttack]
 	or a ; cp FIRST_ATTACK_OR_PKMN_POWER
@@ -584,17 +584,25 @@ AISelectSpecialAttackParameters:
 	ldh [hTempList + 1], a
 	ldh [hTempList + 2], a
 
-; search for Psychic Energy cards in the discard pile.
+; search for the Energy card that the Active Pokémon needs in the discard pile.
+; Magmar's Kindling Fire can use any Energy, but Fire Energy is preferred.
 	ld e, PSYCHIC_ENERGY
+	ld a, DUELVARS_ARENA_CARD
+	get_turn_duelist_var
+	call _GetCardIDFromDeckIndex
+	cp MAGMAR_LV24
+	jr nz, .got_required_energy
+	ld e, FIRE_ENERGY
+.got_required_energy
 	ld a, CARD_LOCATION_DISCARD_PILE
 	call LookForCardIDInLocation_Bank5
-	ret nc ; return no carry if there weren't any Psychic Energy cards in the discard pile
+	ret nc ; return no carry if the required Energy card wasn't in the discard pile
 	ldh [hTempList], a
 	farcall CreateEnergyCardListFromDiscardPile_AllEnergy
 
 ; find any Energy card different from the one found by LookForCardIDInLocation_Bank5.
-; since using this attack requires a Psychic Energy card, and another one is in hTempList,
-; then any other Energy card would account for the Energy Cost of Psyburn.
+; since using this attack requires an Energy card, and another one is in hTempList,
+; then any other Energy card would account for the Energy Cost of the attack.
 	ld hl, wDuelTempList
 .loop_energy_cards
 	ld a, [hli]
