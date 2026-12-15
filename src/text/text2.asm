@@ -562,6 +562,22 @@ LegendaryZapdosDeckName:
 	text "Legendary Zapdos"
 	done
 
+SteveRematchDeckName:
+	text "Shocking Entrance"
+	done
+
+CourtneyRematchDeckName:
+	text "Grand Blaze"
+	done
+
+ArticunoRematchDeckName:
+	text "Frozen Splendor"
+	done
+
+RodRematchDeckName:
+	text "Dragon Dominance"
+	done
+
 LegendaryArticunoDeckName:
 	text "Legendary Articuno"
 	done
@@ -1781,6 +1797,129 @@ LegendaryDragoniteDescriptionText:
 MysteriousPokemonDescriptionText:
 	text "A very special deck made of"
 	line "very rare Pokémon cards!"
+	done
+
+GrandmasterRematchOfferText:
+	text "The Grandmasters have prepared"
+	line "a new challenge for you."
+	done
+
+GrandmasterRematchQuestionText:
+	text "Do you accept?"
+	done
+
+CourtneyRematchText:
+	text "I hope you can withstand"
+	line "the blaze of my new deck!"
+	done
+
+SteveRematchText:
+	text "Don't be shocked when my"
+	line "new deck wipes you out!"
+	done
+
+JackRematchText:
+	text "My splendid deck has caught"
+	line "a chill and shall now freeze"
+	line "you out of this game!"
+	done
+
+RodRematchText:
+	text "I have lost for the last time."
+	line "Prepare yourself for the"
+	line "ultimate challenge!"
+	done
+
+RodRematchWonText:
+	text "You have defeated us even"
+	line "after this time. You truly are"
+	line "a Trainer worthy of the"
+	line "Legendary Cards."
+	done
+
+RodRematchWhatsThisText:
+	text "...What's this?"
+	done
+
+ImakuniRematchSingText:
+	text "1. 2. 3. Everyone sing and"
+	line "dance with MEEEEEEE..."
+	done
+
+RodRematchWhoAreYouText:
+	text "I am sorry, but who are you?"
+	done
+
+ImakuniRematchChallengeText:
+	text "I am Imakuni and I have come"
+	line "to sing and dance..."
+	line "Wait, cards again? Fine, but"
+	line "if I win you all have to"
+	line "dance with me!"
+	done
+
+ImakuniRematchDuelText:
+	text "Then let's duel! Dance battle,"
+	line "card battle, same thing!"
+	done
+
+ImakuniRematchLostText:
+	text "Oh Phooey, I lost."
+	line "Oh well, I have people"
+	line "to entertain!"
+	done
+
+ImakuniRematchWonText:
+	text "I won! Now you all have to"
+	line "dance with me!"
+	done
+
+RodRematchFinalText:
+	text "...Ok, well congratulations"
+	line "<RAMNAME>! You have beaten us"
+	line "at our absolute peak."
+	line "You truly are a Pokemon"
+	line "Grand Master!"
+	done
+
+ImakuniMewtwoText:
+	text "We are not sure how this got"
+	line "here, but it lets off a very"
+	line "strange and powerful aura."
+	done
+
+TripleAttackX30Description:
+	text "Flip 3 coins. Do 30 damage for"
+	line "each heads."
+	done
+
+TripleAttackX40Description:
+	text "Flip 3 coins. This attack does"
+	line "40 damage times the number of heads."
+	done
+
+DoubleAttackX50Description:
+	text "Flip 2 coins. This attack does"
+	line "50 damage times the number of heads."
+	done
+
+EnergyCurrentName:
+	text "Energy Current"
+	done
+
+EnergyCurrentDescription:
+	text "Does 40 damage plus 10 more damage"
+	line "for each Energy card attached to"
+	line "the Defending Pokémon."
+	done
+
+PowerfulAmnesiaName:
+	text "Powerful Amnesia"
+	done
+
+PkmnPowerOnlyWhenActiveText:
+	text "This power only works when this"
+	line "Pokémon is Active."
 	done
 
 ;	ds $26

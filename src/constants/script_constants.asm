@@ -124,6 +124,8 @@
 	const EVENT_BEAT_AERO                              ; $7a
 	const EVENT_BEAT_KARLOS                            ; $7b
 	const EVENT_BEAT_ZACH                              ; $7c
+	const EVENT_GRANDMASTER_REMATCH                    ; $7d
+	const EVENT_GRANDMASTER_REMATCH_DONE               ; $7e
 DEF NUM_EVENT_FLAGS EQU const_value
 
 DEF EVENT_VAR_BYTES EQU $40

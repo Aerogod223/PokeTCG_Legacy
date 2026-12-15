@@ -282,6 +282,8 @@ Script_LostAtChallengeHall:
 	script_jump .ows_f3e2
 
 .ows_f3e2
+; the Challenge Cup is over, so reset the Grass Club trade.
+	set_event EVENT_LASS2_TRADE_STATE, LASS2_TRADE_1_AVAILABLE
 	close_advanced_text_box
 	set_next_npc_and_script NPC_CLERK12, Script_f3e9
 	end_script
@@ -447,6 +449,10 @@ Script_f4db:
 	print_npc_text Clerk12ChallengeCupRound3PlayerWon4Text
 	give_card VARIABLE_CARD
 	show_card_received_screen VARIABLE_CARD
+; give a second card as a prize to make hunting the promo cards faster.
+	pick_challenge_cup_prize_card
+	give_card VARIABLE_CARD
+	show_card_received_screen VARIABLE_CARD
 	print_npc_text Clerk12ChallengeCupRound3PlayerWon5Text
 	close_text_box
 	jump_if_event_equal EVENT_CHALLENGE_CUP_NUMBER, 2, .ows_f540
@@ -466,6 +472,10 @@ Script_f4db:
 	script_jump .ows_f552
 
 .ows_f552
+; the Challenge Cup is over, so reset the club trades that are refreshed by it.
+	set_event EVENT_LASS2_TRADE_STATE, LASS2_TRADE_1_AVAILABLE
+	set_event EVENT_GAL1_TRADE_STATE, GAL1_TRADE_NOT_OFFERED
+	set_event EVENT_CHAP2_TRADE_STATE, CHAP2_TRADE_NOT_OFFERED
 	close_advanced_text_box
 	set_next_npc_and_script NPC_CLERK12, Script_f3e9
 	end_script

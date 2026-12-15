@@ -104,6 +104,7 @@ Script_Mitch_GiveBoosters:
 .rematch_reward
 	give_booster_packs BOOSTER_LABORATORY_NEUTRAL, NO_BOOSTER, NO_BOOSTER
 	give_card MITCH_PRIMEAPE
+	show_card_received_screen MITCH_PRIMEAPE
 	print_npc_text MitchPlayerWonRepeat2Text
 	quit_script_fully
 

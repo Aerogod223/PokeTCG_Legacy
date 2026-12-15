@@ -68,6 +68,10 @@ DeckPointers::
 	dw KarlosBattleDeck
 	dw ZachBattleDeck
 	dw DrMasonBattleDeck
+	dw SteveRematchDeck
+	dw CourtneyRematchDeck
+	dw ArticunoRematchDeck
+	dw RodRematchDeck
 	dw NULL
 	assert_table_length NUM_VALID_DECKS + 1
 	dw FirstStrikeDeck2
@@ -2031,21 +2035,22 @@ ImakuniDeck:
 
 RematchImakuniDeck:
 	deck_list_start
-	card_item PSYCHIC_ENERGY, 16
+	card_item PSYCHIC_ENERGY, 14
 	card_item DOUBLE_COLORLESS_ENERGY, 4
+	card_item AERODACTYL,     3
 	card_item IMAKUNIS_MEWTWO, 4
-	card_item MEW_LV15,        4
-	card_item SLOWPOKE_LV9,    2
-	card_item SLOWPOKE_LV18,   2
-	card_item SLOWBRO,         3
-	card_item PORYGON,         2
-	card_item DITTO_LV20,      2
-	card_item BILL,            4
-	card_item IMAKUNI_CARD,    4
-	card_item MAINTENANCE,     3
-	card_item PROFESSOR_OAK,   4
-	card_item GAMBLER,         3
+	card_item MEWTWO_LV60,    3
+	card_item MR_MIME,        2
+	card_item MEW_LV15,       2
+	card_item DITTO_LV20,     2
+	card_item PROFESSOR_OAK,  3
+	card_item BILL,           4
+	card_item ENERGY_SEARCH,  4
+	card_item IMAKUNI_CARD,   4
+	card_item SWITCH,         2
 	card_item COMPUTER_SEARCH, 3
+	card_item SUPER_ENERGY_RETRIEVAL, 2
+	card_item ENERGY_REMOVAL, 4
 	deck_list_end
 	tx RematchImakuniDeckName
 
@@ -2140,6 +2145,91 @@ DrMasonBattleDeck:
 	card_item ITEM_FINDER,              1
 	deck_list_end
 	tx DrMasonBattleDeckName
+
+; Grandmaster rematch decks (available after the legendary cards are received)
+
+SteveRematchDeck:
+	deck_list_start
+	card_item CHANSEY,                 4
+	card_item ZAPDOS_LV68,              4
+	card_item SCOOP_UP,                4
+	card_item PROFESSOR_OAK,           4
+	card_item BILL,                    4
+	card_item ITEM_FINDER,             4
+	card_item COMPUTER_SEARCH,         4
+	card_item POKE_BALL,               4
+	card_item MR_FUJI,                 4
+	card_item PLUSPOWER,               4
+	card_item RECYCLE,                 4
+	card_item MAINTENANCE,             4
+	card_item POKEMON_CENTER,          4
+	card_item GAMBLER,                 2
+	card_item GUST_OF_WIND,            2
+	card_item POKEDEX,                 4
+	deck_list_end
+	tx SteveRematchDeckName
+
+CourtneyRematchDeck:
+	deck_list_start
+	card_item FIRE_ENERGY,             19
+	card_item MOLTRES_LV35,             2
+	card_item MOLTRES_LV37,             2
+	card_item LICKITUNG,                4
+	card_item CHANSEY,                  3
+	card_item MAGMAR_LV31,             3
+	card_item SCOOP_UP,                3
+	card_item PROFESSOR_OAK,           2
+	card_item BILL,                    4
+	card_item ENERGY_RETRIEVAL,        3
+	card_item GAMBLER,                 2
+	card_item POKE_BALL,               3
+	card_item COMPUTER_SEARCH,        3
+	card_item POKEMON_CENTER,          3
+	card_item ENERGY_REMOVAL,          4
+	deck_list_end
+	tx CourtneyRematchDeckName
+
+ArticunoRematchDeck:
+	deck_list_start
+	card_item WATER_ENERGY,            16
+	card_item SQUIRTLE,                 4
+	card_item WARTORTLE,                4
+	card_item BLASTOISE,                4
+	card_item ARTICUNO_LV37,            3
+	card_item ARTICUNO_LV35,            1
+	card_item KANGASKHAN,               4
+	card_item PROFESSOR_OAK,            3
+	card_item BILL,                     4
+	card_item ENERGY_SEARCH,            4
+	card_item SCOOP_UP,                 2
+	card_item SUPER_ENERGY_REMOVAL,     2
+	card_item ITEM_FINDER,              2
+	card_item SUPER_POTION,             2
+	card_item SUPER_ENERGY_RETRIEVAL,   4
+	card_item GUST_OF_WIND,             1
+	deck_list_end
+	tx ArticunoRematchDeckName
+
+RodRematchDeck:
+	deck_list_start
+	card_item LIGHTNING_ENERGY,         14
+	card_item DOUBLE_COLORLESS_ENERGY,   4
+	card_item DRATINI,                  4
+	card_item DRAGONAIR,                4
+	card_item DRAGONITE_LV41,           4
+	card_item MAGNEMITE_LV13,           2
+	card_item ISSAC_MAGNETON,           2
+	card_item VOLTORB,                  2
+	card_item ELECTRODE_LV40,           2
+	card_item PROFESSOR_OAK,            2
+	card_item BILL,                     4
+	card_item ENERGY_REMOVAL,           4
+	card_item SUPER_ENERGY_REMOVAL,     3
+	card_item COMPUTER_SEARCH,          3
+	card_item POKEMON_TRADER,           4
+	card_item POKEMON_BREEDER,          2
+	deck_list_end
+	tx RodRematchDeckName
 
 ; club master decks used once the player has 4 or more medals (see GetMedalAdjustedOpponentDeck)
 

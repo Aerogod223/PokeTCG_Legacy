@@ -265,4 +265,16 @@ OpponentTitlesAndDeckNames:
 	tx NullText
 	tx DrMasonBattleDeckName
 
+	tx GrandMasterText
+	tx SteveRematchDeckName
+
+	tx GrandMasterText
+	tx CourtneyRematchDeckName
+
+	tx GrandMasterText
+	tx ArticunoRematchDeckName
+
+	tx GrandMasterText
+	tx RodRematchDeckName
+
 	assert_table_length NUM_DECK_IDS

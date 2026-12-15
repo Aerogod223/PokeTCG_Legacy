@@ -128,6 +128,7 @@ Script_LostToGene:
 .rematch_reward
 	give_booster_packs BOOSTER_MYSTERY_FIGHTING_COLORLESS, NO_BOOSTER, NO_BOOSTER
 	give_card GENE_AERODACTYL
+	show_card_received_screen GENE_AERODACTYL
 	print_npc_text Text07af
 	quit_script_fully
 

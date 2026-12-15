@@ -270,7 +270,7 @@ OmastarName:
 	done
 
 OmastarsWaterGunDescription:
-	text "Does 20 damage plus 10 more damage"
+	text "Does 30 damage plus 10 more damage"
 	line "for each <WATER> Energy attached to"
 	line "Omastar but not used to pay for this"
 	line "attack's Energy cost. You can't add"

@@ -4396,6 +4396,13 @@ FlipFor80_AIEffect:
 
 
 ; preserves bc and hl
+FlipFor90_AIEffect:
+	ld a, 90 / 2
+	lb de, 0, 90
+	jr SetExpectedAIDamage
+
+
+; preserves bc and hl
 FlipFor120_AIEffect:
 	ld a, 120 / 2
 	lb de, 0, 120
@@ -4630,6 +4637,49 @@ Flip2For40_MultiplierEffect:
 	call TossCoinATimes
 	add a ; a = 2 * heads
 	add a
+	call ATimes10
+	jp SetDefiniteDamage
+
+
+; flips 2 coins and sets attack damage to 50 times the number of heads
+Flip2For50_MultiplierEffect:
+	ld hl, 50 ; ram number for text display
+	call LoadTxRam3
+	ldtx de, DamageCheckIfHeadsXDamageText
+	ld a, 2
+	call TossCoinATimes
+	ld e, a
+	add a ; a = 2 * heads
+	add e ; a = 3 * heads
+	add e ; a = 4 * heads
+	add e ; a = 5 * heads
+	call ATimes10
+	jp SetDefiniteDamage
+
+
+; flips 3 coins and sets attack damage to 30 times the number of heads
+Flip3For30_MultiplierEffect:
+	ld hl, 30 ; ram number for text display
+	call LoadTxRam3
+	ldtx de, DamageCheckIfHeadsXDamageText
+	ld a, 3
+	call TossCoinATimes
+	ld e, a
+	add a ; a = 2 * heads
+	add e ; a = 3 * heads
+	call ATimes10
+	jp SetDefiniteDamage
+
+
+; flips 3 coins and sets attack damage to 40 times the number of heads
+Flip3For40_MultiplierEffect:
+	ld hl, 40 ; ram number for text display
+	call LoadTxRam3
+	ldtx de, DamageCheckIfHeadsXDamageText
+	ld a, 3
+	call TossCoinATimes
+	add a ; a = 2 * heads
+	add a ; a = 4 * heads
 	call ATimes10
 	jp SetDefiniteDamage
 
@@ -10046,6 +10096,14 @@ SuperConductor_FindLightningEnergy:
 ;	              if there are no Trainer cards in the turn holder's discard pile or
 ;	              if the Pokémon Power was already used this turn
 SuperConductorCheck:
+; this power only works if Magneton is the Active Pokémon.
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	or a
+	jr z, .is_active
+	ldtx hl, PkmnPowerOnlyWhenActiveText
+	scf
+	ret
+.is_active
 	call OncePerTurnPokePowerCheck
 	ret c
 	call SuperConductor_FindLightningEnergy

@@ -43,6 +43,11 @@ Script_LostToRobert:
 
 Script_Pappy1:
 	start_script
+; in the postgame, allow the Mewtwo gift to be received again.
+	jump_if_event_not_equal EVENT_PAPPY1_STATE, PAPPY1_CHALLENGE_COMPLETE, .skip_reset
+	jump_if_event_false EVENT_RECEIVED_LEGENDARY_CARDS, .skip_reset
+	zero_out_event_value EVENT_PAPPY1_STATE
+.skip_reset
 	jump_if_event_equal EVENT_PAPPY1_STATE, PAPPY1_CHALLENGE_COMPLETE, .ows_e9de
 	jump_if_event_true EVENT_BEAT_MURRAY, .ows_e9cb
 	jump_if_event_equal EVENT_PAPPY1_STATE, PAPPY1_CHALLENGE_ACCEPTED, .ows_e9c8

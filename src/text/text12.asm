@@ -318,7 +318,7 @@ DoubleAttackX10Description:
 	done
 
 JynxsMeditateDescription:
-	text "Does 20 damage plus 10 more damage"
+	text "Does 30 damage plus 10 more damage"
 	line "for each damage counter on the"
 	line "Defending Pokémon."
 	done
@@ -834,12 +834,11 @@ LeekSlapName:
 	done
 
 LeekSlapDescription:
-	text "Flip a coin. If tails, this attack"
-	line "does nothing. Either way, you can't"
-	line "use this attack again as long as"
-	line "Farfetch'd stays in play (even"
-	line "putting Farfetch'd on the Bench"
-	line "won't let you use it again)."
+	text "You can't use this attack again"
+	line "as long as Farfetch'd stays in"
+	line "play (even putting Farfetch'd on"
+	line "the Bench won't let you use it"
+	line "again)."
 	done
 
 PotSmashName:

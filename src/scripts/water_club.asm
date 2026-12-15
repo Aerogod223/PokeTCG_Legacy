@@ -301,6 +301,7 @@ Script_BeatAmy:
 .rematch_reward
 	give_booster_packs BOOSTER_LABORATORY_WATER, NO_BOOSTER, NO_BOOSTER
 	give_card AMY_STARMIE
+	show_card_received_screen AMY_STARMIE
 	print_npc_text AmyPlayerWon2Text
 	jump_if_active_npc_coords_match 20, 4, Script_LostToAmy.ows_e34e
 	quit_script_fully

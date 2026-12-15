@@ -19,27 +19,24 @@ AIActionTable_RematchImakuni:
 	ret nc
 	jp AIPlayInitialBasicCards
 
-; Mewtwo recycles Imakuni? for Powerful Confusion; Slowbro stays in support.
+; Mewtwo recycles Imakuni? for Powerful Confusion; Aerodactyl and Mr. Mime stay in support.
 .list_arena
-	db IMAKUNIS_MEWTWO, MEW_LV15, DITTO_LV20
-	db SLOWPOKE_LV18, SLOWPOKE_LV9, PORYGON, $00
+	db IMAKUNIS_MEWTWO, MEWTWO_LV60, MR_MIME, DITTO_LV20, MEW_LV15, AERODACTYL, $00
 .list_bench
-	db SLOWPOKE_LV9, SLOWPOKE_LV18, IMAKUNIS_MEWTWO
-	db MEW_LV15, DITTO_LV20, PORYGON, $00
+	db AERODACTYL, MR_MIME, IMAKUNIS_MEWTWO
+	db MEWTWO_LV60, MEW_LV15, DITTO_LV20, $00
 .list_retreat
 	ai_retreat IMAKUNIS_MEWTWO, -2
-	ai_retreat SLOWBRO, +2
-	ai_retreat SLOWPOKE_LV9, +2
-	ai_retreat SLOWPOKE_LV18, +2
+	ai_retreat AERODACTYL, +2
+	ai_retreat MR_MIME, +1
 	db $00
 .list_energy
 	ai_energy IMAKUNIS_MEWTWO, 4, +3
-	ai_energy MEW_LV15, 2, +2
+	ai_energy MEWTWO_LV60, 4, +2
+	ai_energy MEW_LV15, 2, +1
 	ai_energy DITTO_LV20, 4, +1
-	ai_energy SLOWPOKE_LV9, 1, -2
-	ai_energy SLOWPOKE_LV18, 1, -2
-	ai_energy SLOWBRO, 0, -4
-	ai_energy PORYGON, 3, +1
+	ai_energy MR_MIME, 2, +0
+	ai_energy AERODACTYL, 2, +0
 	db $00
 .list_prize
 	db IMAKUNIS_MEWTWO, IMAKUNI_CARD, $00

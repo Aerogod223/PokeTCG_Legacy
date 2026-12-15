@@ -78,6 +78,10 @@ ENDM
 	deck_const KARLOS_BATTLE_DECK          ; $41
 	deck_const ZACH_BATTLE_DECK            ; $42
 	deck_const DR_MASON_BATTLE_DECK        ; $43
+	deck_const STEVE_REMATCH_DECK          ; $44
+	deck_const COURTNEY_REMATCH_DECK       ; $45
+	deck_const ARTICUNO_REMATCH_DECK       ; $46
+	deck_const ROD_REMATCH_DECK            ; $47
 DEF NUM_VALID_DECKS EQU const_value
 DEF NUM_DECK_IDS EQU const_value - 2
 

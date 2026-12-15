@@ -66,4 +66,8 @@ DeckAIPointerTable::
 	dw AIActionTable_KarlosBattle                ; KARLOS_BATTLE_DECK
 	dw AIActionTable_ZachBattle                  ; ZACH_BATTLE_DECK
 	dw AIActionTable_DrMasonBattle               ; DR_MASON_BATTLE_DECK
+	dw AIActionTable_SteveRematch                ; STEVE_REMATCH_DECK
+	dw AIActionTable_CourtneyRematch             ; COURTNEY_REMATCH_DECK
+	dw AIActionTable_LegendaryArticuno           ; ARTICUNO_REMATCH_DECK
+	dw AIActionTable_LegendaryDragonite          ; ROD_REMATCH_DECK
 	assert_table_length NUM_DECK_IDS

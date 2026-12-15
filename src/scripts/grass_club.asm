@@ -144,6 +144,7 @@ Script_BeatNikki:
 .rematch_reward
 	give_booster_packs BOOSTER_LABORATORY_NEUTRAL, NO_BOOSTER, NO_BOOSTER
 	give_card NICK_EXEGGUTOR
+	show_card_received_screen NICK_EXEGGUTOR
 	script_jump Script_LostToNikki.ows_e7f3
 
 Script_LostToNikki:

@@ -16,6 +16,17 @@ Script_fbe1:
 Script_fbf1:
 	farcall UpdateLegendaryCardOwnershipFlags
 	start_script
+; if the Grandmaster rematch was beaten, give Imakuni's Mewtwo instead.
+	jump_if_event_false EVENT_GRANDMASTER_REMATCH, .normal
+	jump_if_event_true EVENT_GRANDMASTER_REMATCH_DONE, .normal
+	set_event EVENT_GRANDMASTER_REMATCH_DONE, TRUE
+	zero_out_event_value EVENT_GRANDMASTER_REMATCH
+	print_text ImakuniMewtwoText
+	give_card IMAKUNIS_MEWTWO
+	show_card_received_screen IMAKUNIS_MEWTWO
+	script_jump .ows_fc05
+
+.normal
 	jump_if_event_true EVENT_RECEIVED_LEGENDARY_CARDS, .ows_fc10
 	max_out_event_value EVENT_RECEIVED_LEGENDARY_CARDS
 	print_text Text05b8

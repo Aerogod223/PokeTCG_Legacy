@@ -314,11 +314,11 @@ IvysaurCard:
 	tx BulbasaurName ; pre-evo name
 
 	; attack 1
-	energy GRASS, 1, COLORLESS, 2 ; energies
+	energy GRASS, 1, COLORLESS, 1 ; energies
 	tx VineWhipName ; name
 	dw NONE ; description
 	dw NONE ; description (cont)
-	db 30 ; damage
+	db 20 ; damage
 	db DAMAGE_NORMAL ; category
 	dw NONE ; effect commands
 	db NONE ; flags 1
@@ -332,7 +332,7 @@ IvysaurCard:
 	tx PoisonPowderName ; name
 	tx InflictPoisonDescription ; description
 	dw NONE ; description (cont)
-	db 20 ; damage
+	db 30 ; damage
 	db DAMAGE_NORMAL ; category
 	dw InflictPoisonEffectCommands ; effect commands
 	db INFLICT_POISON ; flags 1
@@ -1642,7 +1642,7 @@ BellsproutCard:
 	db ATK_ANIM_GLOW_EFFECT ; animation
 
 	db 1 ; retreat cost
-	db WR_FIRE ; weakness
+	db WR_PSYCHIC ; weakness
 	db NONE ; resistance
 	tx FlowerName ; category
 	dw 69 ; Pokedex number
@@ -1692,7 +1692,7 @@ WeepinbellCard:
 	db ATK_ANIM_WHIP ; animation
 
 	db 1 ; retreat cost
-	db WR_FIRE ; weakness
+	db WR_PSYCHIC ; weakness
 	db NONE ; resistance
 	tx FlycatcherName ; category
 	dw 70 ; Pokedex number
@@ -1830,11 +1830,11 @@ MukCard:
 	; attack 2
 	energy GRASS, 2 ; energies
 	tx SludgeName ; name
-	tx MayInflictPoisonDescription ; description
+	tx InflictPoisonDescription ; description
 	dw NONE ; description (cont)
 	db 30 ; damage
 	db DAMAGE_NORMAL ; category
-	dw MayInflictPoisonEffectCommands ; effect commands
+	dw InflictPoisonEffectCommands ; effect commands
 	db INFLICT_POISON ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
@@ -2314,11 +2314,11 @@ CharmeleonCard:
 	tx CharmanderName ; pre-evo name
 
 	; attack 1
-	energy COLORLESS, 3 ; energies
+	energy COLORLESS, 2 ; energies
 	tx SlashName ; name
 	dw NONE ; description
 	dw NONE ; description (cont)
-	db 30 ; damage
+	db 20 ; damage
 	db DAMAGE_NORMAL ; category
 	dw NONE ; effect commands
 	db NONE ; flags 1
@@ -2709,7 +2709,7 @@ PonytaCard:
 	db CIRCLE ; rarity
 	db COLOSSEUM | NONE ; sets
 	db PONYTA
-	db 40 ; hp
+	db 50 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
 
@@ -3414,7 +3414,7 @@ PoliwhirlCard:
 	tx PoliwagName ; pre-evo name
 
 	; attack 1
-	energy WATER, 2 ; energies
+	energy WATER, 1 ; energies
 	tx AmnesiaName ; name
 	tx PoliwhirlsAmnesiaDescription ; description
 	dw NONE ; description (cont)
@@ -3428,7 +3428,7 @@ PoliwhirlCard:
 	db ATK_ANIM_AMNESIA ; animation
 
 	; attack 2
-	energy WATER, 2, COLORLESS, 1 ; energies
+	energy WATER, 2 ; energies
 	tx DoubleslapName ; name
 	tx DoubleAttackX30Description ; description
 	dw NONE ; description (cont)
@@ -3464,25 +3464,25 @@ PoliwrathCard:
 	tx PoliwhirlName ; pre-evo name
 
 	; attack 1
-	energy WATER, 2, ; energies
-	tx WaterGunName ; name
-	tx PoliwrathsWaterGunDescription ; description
+	energy WATER, 2 ; energies
+	tx PowerfulAmnesiaName ; name
+	tx PoliwhirlsAmnesiaDescription ; description
 	dw NONE ; description (cont)
-	db 30 ; damage
-	db DAMAGE_PLUS ; category
-	dw WWCWaterGunEffectCommands ; effect commands
+	db 20 ; damage
+	db DAMAGE_NORMAL ; category
+	dw AmnesiaEffectCommands ; effect commands
 	db NONE ; flags 1
-	db ATTACHED_ENERGY_BOOST ; flags 2
+	db NULLIFY_OR_WEAKEN_ATTACK ; flags 2
 	db NONE ; flags 3
-	db MAX_ENERGY_BOOST_IS_LIMITED
-	db ATK_ANIM_WATER_GUN ; animation
+	db 0
+	db ATK_ANIM_AMNESIA ; animation
 
 	; attack 2
-	energy WATER, 1, COLORLESS, 2 ; energies
+	energy WATER, 2, COLORLESS, 1 ; energies
 	tx WhirlpoolName ; name
 	tx Discard1EnergyFromTargetDescription ; description
 	dw NONE ; description (cont)
-	db 30 ; damage
+	db 40 ; damage
 	db DAMAGE_NORMAL ; category
 	dw DiscardEnergyDefendingPokemonEffectCommands ; effect commands
 	db NONE ; flags 1
@@ -3782,7 +3782,7 @@ CloysterCard:
 	tx SpikeCannonName ; name
 	tx DoubleAttackX30Description ; description
 	dw NONE ; description (cont)
-	db 50 ; damage
+	db 30 ; damage
 	db DAMAGE_X ; category
 	dw Flip2For30EffectCommands ; effect commands
 	db NONE ; flags 1
@@ -4332,7 +4332,7 @@ LaprasCard:
 	tx ConfuseRayName ; name
 	tx MayInflictConfusionDescription ; description
 	dw NONE ; description (cont)
-	db 10 ; damage
+	db 20 ; damage
 	db DAMAGE_NORMAL ; category
 	dw MayInflictConfusionEffectCommands ; effect commands
 	db INFLICT_CONFUSION ; flags 1
@@ -4530,11 +4530,11 @@ OmastarCard:
 	; attack 2
 	energy COLORLESS, 3 ; energies
 	tx SpikeCannonName ; name
-	tx DoubleAttackX30Description ; description
+	tx TripleAttackX30Description ; description
 	dw NONE ; description (cont)
-	db 40 ; damage
+	db 30 ; damage
 	db DAMAGE_X ; category
-	dw Flip2For30EffectCommands ; effect commands
+	dw Flip3For30EffectCommands ; effect commands
 	db NONE ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
@@ -5014,7 +5014,7 @@ RaichuLv40Card:
 	tx PikachuName ; pre-evo name
 
 	; attack 1
-	energy LIGHTNING, 1, COLORLESS, 2 ; energies
+	energy LIGHTNING, 2 ; energies
 	tx AgilityName ; name
 	tx RaichusAgilityDescription ; description
 	dw NONE ; description (cont)
@@ -5028,11 +5028,11 @@ RaichuLv40Card:
 	db ATK_ANIM_QUICK_ATTACK ; animation
 
 	; attack 2
-	energy LIGHTNING, 2, COLORLESS, 1 ; energies
+	energy LIGHTNING, 3 ; energies
 	tx ThunderName ; name
 	tx RaichusThunderDescription ; description
 	dw NONE ; description (cont)
-	db 60 ; damage
+	db 70 ; damage
 	db DAMAGE_NORMAL ; category
 	dw MayRecoil30EffectCommands ; effect commands
 	db LOW_RECOIL ; flags 1
@@ -5041,9 +5041,9 @@ RaichuLv40Card:
 	db 0 ; amount of recoil damage (used to determine the LOW_RECOIL attack score penalty)
 	db ATK_ANIM_THUNDER ; animation
 
-	db 1 ; retreat cost
+	db 2 ; retreat cost
 	db WR_FIGHTING ; weakness
-	db WR_GRASS ; resistance
+	db NONE ; resistance
 	tx MouseName ; category
 	dw 26 ; Pokedex number
 	db 40 ; level
@@ -5264,13 +5264,13 @@ MagnetonLv35Card:
 	tx MagnemiteName ; pre-evo name
 
 	; attack 1
-	energy LIGHTNING, 2 ; energies
+	energy LIGHTNING, 3 ; energies
 	tx SonicboomName ; name
-	tx SonicboomDescription ; description
+	dw NONE ; description
 	dw NONE ; description (cont)
-	db 30 ; damage
+	db 60 ; damage
 	db DAMAGE_NORMAL ; category
-	dw DamageUnaffectedByColorEffectCommands ; effect commands
+	dw EarthquakeEffectCommands ; effect commands
 	db NONE ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
@@ -5278,18 +5278,18 @@ MagnetonLv35Card:
 	db ATK_ANIM_SONICBOOM ; animation
 
 	; attack 2
-	energy LIGHTNING, 3 ; energies
-	tx SelfdestructName ; name
-	tx MagnetonLv35sSelfdestructDescription ; description
+	energy LIGHTNING, 4 ; energies
+	tx EnergyCurrentName ; name
+	tx EnergyCurrentDescription ; description
 	dw NONE ; description (cont)
-	db 100 ; damage
-	db DAMAGE_NORMAL ; category
-	dw Selfdestruct110And20EffectCommands ; effect commands
-	db HIGH_RECOIL ; flags 1
+	db 40 ; damage
+	db DAMAGE_PLUS ; category
+	dw PsychicEffectCommands ; effect commands
+	db NONE ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
-	db 100 ; amount of recoil damage (used to determine the HIGH_RECOIL attack score penalty)
-	db ATK_ANIM_BIG_SELFDESTRUCTION ; animation
+	db 0
+	db ATK_ANIM_THUNDERBOLT ; animation
 
 	db 2 ; retreat cost
 	db WR_FIGHTING ; weakness
@@ -5432,7 +5432,7 @@ ElectrodeLv42Card:
 	tx ChainLightningName ; name
 	tx ChainLightningDescription ; description
 	dw NONE ; description (cont)
-	db 40 ; damage
+	db 50 ; damage
 	db DAMAGE_NORMAL ; category
 	dw ChainLightningEffectCommands ; effect commands
 	db NONE ; flags 1
@@ -5709,7 +5709,7 @@ ZapdosLv64Card:
 	db STAR ; rarity
 	db COLOSSEUM | NONE ; sets
 	db ZAPDOS_LV64
-	db 80 ; hp
+	db 90 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
 
@@ -5882,7 +5882,7 @@ SandslashCard:
 	tx FurySwipesName ; name
 	tx TripleAttackX20Description ; description
 	dw NONE ; description (cont)
-	db 30 ; damage
+	db 20 ; damage
 	db DAMAGE_X ; category
 	dw Flip3For20EffectCommands ; effect commands
 	db NONE ; flags 1
@@ -6259,7 +6259,7 @@ GeodudeCard:
 	db CIRCLE ; rarity
 	db EVOLUTION | FOSSIL ; sets
 	db GEODUDE
-	db 50 ; hp
+	db 60 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
 
@@ -6515,20 +6515,6 @@ MarowakLv26Card:
 
 	; attack 1
 	energy FIGHTING, 1 ; energies
-	tx BonemerangName ; name
-	tx DoubleAttackX30Description ; description
-	dw NONE ; description (cont)
-	db 30 ; damage
-	db DAMAGE_X ; category
-	dw Flip2For30EffectCommands ; effect commands
-	db NONE ; flags 1
-	db NONE ; flags 2
-	db NONE ; flags 3
-	db 0
-	db ATK_ANIM_BONEMERANG ; animation
-
-	; attack 2
-	energy FIGHTING, 1, COLORLESS, 1 ; energies
 	tx CallforFriendName ; name
 	tx CallforFriendDescription ; description
 	dw NONE ; description (cont)
@@ -6540,6 +6526,20 @@ MarowakLv26Card:
 	db SPECIAL_AI_HANDLING ; flags 3
 	db 0
 	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	; attack 2
+	energy FIGHTING, 2, COLORLESS, 1 ; energies
+	tx BonemerangName ; name
+	tx DoubleAttackX50Description ; description
+	dw NONE ; description (cont)
+	db 50 ; damage
+	db DAMAGE_X ; category
+	dw Flip2For50EffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_BONEMERANG ; animation
 
 	db 1 ; retreat cost
 	db WR_GRASS ; weakness
@@ -6578,7 +6578,7 @@ MarowakLv32Card:
 	db ATK_ANIM_BONEMERANG ; animation
 
 	; attack 2
-	energy FIGHTING, 2 ; energies
+	energy COLORLESS, 3 ; energies
 	tx WailName ; name
 	tx WailDescription ; description
 	dw NONE ; description (cont)
@@ -6728,11 +6728,11 @@ RhyhornCard:
 	db ATK_ANIM_LEER ; animation
 
 	; attack 2
-	energy FIGHTING, 1, COLORLESS, 2 ; energies
+	energy FIGHTING, 1, COLORLESS, 1 ; energies
 	tx HornAttackName ; name
 	dw NONE ; description
 	dw NONE ; description (cont)
-	db 30 ; damage
+	db 20 ; damage
 	db DAMAGE_NORMAL ; category
 	dw NONE ; effect commands
 	db NONE ; flags 1
@@ -6782,7 +6782,7 @@ RhydonCard:
 	tx RamName ; name
 	tx RamDescription ; description
 	tx RamDescriptionCont ; description (cont)
-	db 70 ; damage
+	db 80 ; damage
 	db DAMAGE_NORMAL ; category
 	dw Recoil20OpponentSwitchesActiveEffectCommands ; effect commands
 	db LOW_RECOIL ; flags 1
@@ -6868,7 +6868,7 @@ KabutopsCard:
 	tx SharpSickleName ; name
 	dw NONE ; description
 	dw NONE ; description (cont)
-	db 30 ; damage
+	db 40 ; damage
 	db DAMAGE_NORMAL ; category
 	dw NONE ; effect commands
 	db NONE ; flags 1
@@ -6878,7 +6878,7 @@ KabutopsCard:
 	db ATK_ANIM_SONICBOOM ; animation
 
 	; attack 2
-	energy FIGHTING, 3 ; energies
+	energy FIGHTING, 2, COLORLESS, 1 ; energies
 	tx AbsorbName ; name
 	tx AbsorbDescription ; description
 	tx AbsorbDescriptionCont ; description (cont)
@@ -8159,7 +8159,7 @@ PidgeotLv40Card:
 	db STAR ; rarity
 	db EVOLUTION | JUNGLE ; sets
 	db PIDGEOT_LV40
-	db 90 ; hp
+	db 100 ; hp
 	db STAGE2 ; stage
 	tx PidgeottoName ; pre-evo name
 
@@ -9640,11 +9640,11 @@ DragoniteLv45Card:
 	; attack 2
 	energy COLORLESS, 3 ; energies
 	tx SlamName ; name
-	tx DoubleAttackX40Description ; description
+	tx TripleAttackX40Description ; description
 	dw NONE ; description (cont)
 	db 40 ; damage
 	db DAMAGE_X ; category
-	dw Flip2For40EffectCommands ; effect commands
+	dw Flip3For40EffectCommands ; effect commands
 	db NONE ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
@@ -10220,7 +10220,7 @@ IssacMagnetonCard:
 	db STAR ; rarity
 	db PROMOTIONAL | PRO ; sets
 	db ISSAC_MAGNETON
-	db 60 ; hp
+	db 50 ; hp
 	db STAGE1 ; stage
 	tx MagnemiteName ; pre-evo name
 
@@ -10252,7 +10252,7 @@ IssacMagnetonCard:
 	db 3 ; attack score penalty for DISCARD_ENERGY
 	db ATK_ANIM_BIG_SELFDESTRUCTION ; animation
 
-	db 3 ; retreat cost
+	db 2 ; retreat cost
 	db WR_FIGHTING ; weakness
 	db NONE ; resistance
 	tx MagnetName ; category
@@ -10370,7 +10370,7 @@ GeneAerodactylCard:
 	db STAR ; rarity
 	db PROMOTIONAL | PRO ; sets
 	db GENE_AERODACTYL
-	db 70 ; hp
+	db 80 ; hp
 	db STAGE1 ; stage
 	tx MysteriousFossilName ; pre-evo name
 
@@ -10793,7 +10793,7 @@ ImakunisMewtwoCard:
 	tx PowerfulConfusionName ; name
 	tx PowerfulConfusionDescription ; description
 	dw NONE ; description (cont)
-	db 30 ; damage
+	db 40 ; damage
 	db DAMAGE_PLUS ; category
 	dw PowerfulConfusionEffectCommands ; effect commands
 	db INFLICT_CONFUSION ; flags 1

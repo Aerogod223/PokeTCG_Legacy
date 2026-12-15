@@ -49,7 +49,7 @@ MapScripts::
 	dw NULL
 	dw IshiharasHouseObjects
 	dw NULL
-	dw NULL
+	dw IshiharasHouseLoadMap
 	dw IshiharasHouseAfterDuel
 	dw NULL
 	dw NULL

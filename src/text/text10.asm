@@ -219,9 +219,11 @@ ThrashName:
 	done
 
 ThrashDescription:
-	text "Flip a coin. If heads, do 40 damage."
-	line "If tails, do 30 damage and Nidoking"
-	line "does 10 damage to itself."
+	text "Flip a coin. If heads, this"
+	line "attack does 40 damage plus 10"
+	line "more damage. If tails, do 40"
+	line "damage and Nidoking does 10"
+	line "damage to itself."
 	done
 
 ToxicName:
