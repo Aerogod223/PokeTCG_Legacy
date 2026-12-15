@@ -5809,7 +5809,7 @@ SandshrewCard:
 	db CIRCLE ; rarity
 	db EVOLUTION | NONE ; sets
 	db SANDSHREW
-	db 40 ; hp
+	db 60 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
 
@@ -10193,7 +10193,7 @@ RickGengarCard:
 	tx CreepyCorridorName ; name
 	tx CreepyCorridorDescription ; description
 	dw NONE ; description (cont)
-	db 10 ; damage
+	db 30 ; damage
 	db DAMAGE_NORMAL ; category
 	dw CreepyCorridorEffectCommands ; effect commands
 	db NONE ; flags 1
@@ -10202,7 +10202,7 @@ RickGengarCard:
 	db 0
 	db ATK_ANIM_DARK_MIND ; animation
 
-	db 1 ; retreat cost
+	db 2 ; retreat cost
 	db PSYCHIC ; weakness
 	db WR_COLORLESS ; resistance
 	tx ShadowName ; category
@@ -10420,7 +10420,7 @@ AmyStarmieCard:
 	db CIRCLE ; rarity
 	db PROMOTIONAL | PRO ; sets
 	db AMY_STARMIE
-	db 70 ; hp
+	db 80 ; hp
 	db STAGE1 ; stage
 	tx StaryuName ; pre-evo name
 
@@ -10443,7 +10443,7 @@ AmyStarmieCard:
 	tx StarBlastName ; name
 	tx StarBlastDescription ; description
 	dw NONE ; description (cont)
-	db 30 ; damage
+	db 40 ; damage
 	db DAMAGE_NORMAL ; category
 	dw StarBlastEffectCommands ; effect commands
 	db NONE ; flags 1
@@ -10553,7 +10553,7 @@ BossCharizardCard:
 	db ATK_ANIM_FIRE_SPIN ; animation
 
 	db 2 ; retreat cost
-	db WR_LIGHTNING ; weakness
+	db WR_WATER ; weakness
 	db WR_GRASS ; resistance
 	tx FlameName ; category
 	dw 6 ; Pokedex number
@@ -10620,7 +10620,7 @@ AeroSnorlaxCard:
 	db STAR ; rarity
 	db PROMOTIONAL | PRO ; sets
 	db AERO_SNORLAX
-	db 90 ; hp
+	db 80 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
 

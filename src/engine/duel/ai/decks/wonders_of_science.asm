@@ -100,6 +100,7 @@ RematchWondersOfScience_StartDuel:
 RematchWondersOfScience_ArenaList:
 	db GASTLY_LV8
 	db CHANSEY
+	db RATTATA
 	db LICKITUNG
 	db PORYGON
 	db $00
@@ -107,6 +108,7 @@ RematchWondersOfScience_ArenaList:
 RematchWondersOfScience_BenchList:
 	db GASTLY_LV8
 	db CHANSEY
+	db RATTATA
 	db LICKITUNG
 	db PORYGON
 	db $00
@@ -118,6 +120,8 @@ RematchWondersOfScience_RetreatList:
 
 RematchWondersOfScience_EnergyList:
 	ai_energy GASTLY_LV8, 2, -1
+	ai_energy RATTATA, 2, +0
+	ai_energy RATICATE, 2, +1
 	ai_energy HAUNTER_LV17, 2, +0
 	ai_energy RICK_GENGAR, 2, +1
 	ai_energy GENGAR, 2, -2

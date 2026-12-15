@@ -1472,23 +1472,24 @@ LegendaryRonaldDeck:
 
 MusclesforBrainsDeck:
 	deck_list_start
-	card_item FIGHTING_ENERGY,         12
+	card_item FIGHTING_ENERGY,         11
 	card_item GRASS_ENERGY,             8
 	card_item MACHOP,                   3
 	card_item MACHOKE,                  3
 	card_item MACHAMP,                  3
 	card_item ODDISH,                   3
-	card_item GLOOM,                    2
+	card_item GLOOM,                    3
 	card_item VILEPLUME,                3
-	card_item PINSIR,                   2
+	card_item PINSIR,                   1
 	card_item TANGELA_LV8,              2
 	card_item BILL,                     4
 	card_item PROFESSOR_OAK,            2
-	card_item SUPER_POTION,             2
+	card_item SUPER_POTION,             1
 	card_item FULL_HEAL,                2
-	card_item POKEMON_BREEDER,          4
+	card_item POKEMON_BREEDER,          3
 	card_item POKEMON_TRADER,           3
 	card_item GAMBLER,                  2
+	card_item ENERGY_SEARCH,            3
 	deck_list_end
 	tx MusclesforBrainsDeckName
 
@@ -1496,22 +1497,23 @@ HeatedBattleDeck:
 	deck_list_start
 	card_item WATER_ENERGY,       10
 	card_item FIGHTING_ENERGY,    10
+	card_item MACHOP,             2
+	card_item MACHOKE,            2
 	card_item HITMONLEE,          3
-	card_item HITMONCHAN,         3
+	card_item HITMONCHAN,         1
 	card_item KRABBY,             3
 	card_item KINGLER,            3
 	card_item HORSEA,             2
 	card_item SEADRA,             2
-	card_item KANGASKHAN,         3
+	card_item KANGASKHAN,         1
 	card_item PROFESSOR_OAK,      4
-	card_item GAMBLER,            2
+	card_item GAMBLER,            4
 	card_item PLUSPOWER,          2
 	card_item ENERGY_SEARCH,      3
 	card_item POKEDEX,            2
 	card_item ITEM_FINDER,        2
 	card_item SWITCH,             2
 	card_item GUST_OF_WIND,       2
-	card_item ENERGY_REMOVAL,     2
 	deck_list_end
 	tx HeatedBattleDeckName
 
@@ -1522,7 +1524,7 @@ LovetoBattleDeck:
 	card_item DOUBLE_COLORLESS_ENERGY, 4
 	card_item MANKEY,           4
 	card_item PRIMEAPE,         4
-	card_item MAGMAR_LV31,      4
+	card_item MAGMAR_LV24,      3
 	card_item PONYTA,           3
 	card_item RAPIDASH,         3
 	card_item SNORLAX,          2
@@ -1530,32 +1532,34 @@ LovetoBattleDeck:
 	card_item PROFESSOR_OAK,    2
 	card_item ENERGY_SEARCH,    3
 	card_item ENERGY_RETRIEVAL, 2
-	card_item POKE_BALL,        2
+	card_item POKE_BALL,        3
 	card_item SWITCH,           2
 	card_item GUST_OF_WIND,     1
 	card_item SUPER_ENERGY_RETRIEVAL, 1
-	card_item ITEM_FINDER,      2
+	card_item RECYCLE,          2
 	deck_list_end
 	tx LovetoBattleDeckName
 
 ExcavationDeck:
 	deck_list_start
-	card_item FIGHTING_ENERGY,     8
-	card_item WATER_ENERGY,        12
-	card_item SHELLDER,            3
-	card_item CLOYSTER,            2
-	card_item OMANYTE,             3
-	card_item OMASTAR,             2
-	card_item KABUTO,              3
-	card_item KABUTOPS,            2
-	card_item PROFESSOR_OAK,       3
+	card_item FIGHTING_ENERGY,     12
+	card_item WATER_ENERGY,        9
+	card_item SANDSHREW,           3
+	card_item SANDSLASH,           2
+	card_item TENTACRUEL,          2
+	card_item TENTACOOL,           3
+	card_item OMANYTE,             2
+	card_item OMASTAR,             3
+	card_item KABUTO,              2
+	card_item KABUTOPS,            3
+	card_item LAPRAS,              1
+	card_item PROFESSOR_OAK,       2
 	card_item BILL,                4
-	card_item POKEMON_BREEDER,     3
+	card_item POKEMON_BREEDER,     4
 	card_item MYSTERIOUS_FOSSIL,   4
-	card_item ENERGY_SEARCH,       3
-	card_item SWITCH,              2
-	card_item GUST_OF_WIND,        2
-	card_item COMPUTER_SEARCH,     4
+	card_item ENERGY_SEARCH,       4
+	card_item SWITCH,              1
+	card_item COMPUTER_SEARCH,     3
 	deck_list_end
 	tx ExcavationDeckName
 
@@ -1563,19 +1567,21 @@ BlisteringPokemonDeck:
 	deck_list_start
 	card_item FIGHTING_ENERGY,         16
 	card_item DOUBLE_COLORLESS_ENERGY, 4
-	card_item RHYHORN,                 4
-	card_item RHYDON,                  4
-	card_item ONIX,                    2
+	card_item RHYHORN,                 3
+	card_item RHYDON,                  3
+	card_item CHANSEY,                 1
 	card_item CUBONE,                  3
-	card_item MAROWAK_LV26,            2
-	card_item KANGASKHAN,              3
+	card_item MAROWAK_LV32,            3
+	card_item JIGGLYPUFF_LV14,         2
+	card_item WIGGLYTUFF,              2
 	card_item PROFESSOR_OAK,           2
 	card_item BILL,                    3
 	card_item SWITCH,                  3
-	card_item DEFENDER,                3
+	card_item SUPER_POTION,            1
 	card_item ENERGY_SEARCH,           4
 	card_item GUST_OF_WIND,            2
-	card_item POTION,                  2
+	card_item POKEMON_FLUTE,           2
+	card_item POTION,                  3
 	card_item MAINTENANCE,             2
 	card_item GAMBLER,                 1
 	deck_list_end
@@ -1583,29 +1589,31 @@ BlisteringPokemonDeck:
 
 HardPokemonDeck:
 	deck_list_start
-	card_item FIGHTING_ENERGY, 19
+	card_item FIGHTING_ENERGY, 17
 	card_item DOUBLE_COLORLESS_ENERGY, 4
 	card_item GEODUDE,          4
 	card_item GRAVELER,         3
 	card_item GOLEM,            3
 	card_item ONIX,             2
-	card_item CHANSEY,          3
 	card_item TAUROS,           3
+	card_item SLOWPOKE_LV9,     3
+	card_item SLOWBRO,          3
 	card_item PROFESSOR_OAK,    4
-	card_item POKE_BALL,        3
-	card_item DEFENDER,         4
-	card_item GUST_OF_WIND,     3
+	card_item POKEMON_TRADER,   4
+	card_item DEFENDER,         3
+	card_item GUST_OF_WIND,     1
 	card_item SWITCH,           2
-	card_item SUPER_POTION,     3
+	card_item POKEMON_CENTER,   3
+	card_item MR_FUJI,          2
 	deck_list_end
 	tx HardPokemonDeckName
 
 WaterfrontPokemonDeck:
 	deck_list_start
 	card_item WATER_ENERGY,     18
-	card_item TENTACOOL,         2
-	card_item TENTACRUEL,        2
-	card_item GOLDEEN,           4
+	card_item POLIWAG,         2
+	card_item POLIWHIRL,        2
+	card_item POLIWRATH,           4
 	card_item SEAKING,           4
 	card_item STARYU,            3
 	card_item STARMIE,           2
