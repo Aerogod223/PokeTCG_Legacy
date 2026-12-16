@@ -1542,14 +1542,14 @@ LovetoBattleDeck:
 
 ExcavationDeck:
 	deck_list_start
-	card_item FIGHTING_ENERGY,     12
+	card_item FIGHTING_ENERGY,     10
 	card_item WATER_ENERGY,        9
 	card_item SANDSHREW,           3
 	card_item SANDSLASH,           2
 	card_item TENTACRUEL,          2
 	card_item TENTACOOL,           3
 	card_item OMANYTE,             2
-	card_item OMASTAR,             3
+	card_item OMASTAR,             2
 	card_item KABUTO,              2
 	card_item KABUTOPS,            3
 	card_item LAPRAS,              1
@@ -1559,7 +1559,7 @@ ExcavationDeck:
 	card_item MYSTERIOUS_FOSSIL,   4
 	card_item ENERGY_SEARCH,       4
 	card_item SWITCH,              1
-	card_item COMPUTER_SEARCH,     3
+	card_item COMPUTER_SEARCH,     2
 	deck_list_end
 	tx ExcavationDeckName
 
@@ -1589,7 +1589,7 @@ BlisteringPokemonDeck:
 
 HardPokemonDeck:
 	deck_list_start
-	card_item FIGHTING_ENERGY, 17
+	card_item FIGHTING_ENERGY, 16
 	card_item DOUBLE_COLORLESS_ENERGY, 4
 	card_item GEODUDE,          4
 	card_item GRAVELER,         3
@@ -1961,10 +1961,10 @@ AngerDeck:
 	card_item CHARIZARD,                3
 	card_item TANGELA_LV12,             3
 	card_item TANGELA_LV8,              1
-	card_item PISNIR,                   1
+	card_item PINSIR,                   1
 	card_item KOFFING,                  2
 	card_item WEEZING,                  2
-	card_item PONYTA,                   2
+	card_item ENERGY_SEARCH,            1
 	card_item PROFESSOR_OAK,            1
 	card_item BILL,                     4
 	card_item ENERGY_RETRIEVAL,         1
@@ -2015,7 +2015,7 @@ ReshuffleDeck:
 	card_item ENERGY_RETRIEVAL,         3
 	card_item COMPUTER_SEARCH,          4
 	card_item ITEM_FINDER,              2
-	card_item SCOOP_up,                 2
+	card_item SCOOP_UP,                 2
 	card_item GUST_OF_WIND,             1
 	; this deck list has 63 cards
 	;deck_list_end
