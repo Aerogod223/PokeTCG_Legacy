@@ -9796,7 +9796,7 @@ LassCard:
 
 ImakuniCard:
 	db TYPE_TRAINER ; type
-	gfx MewtwoLv60CardGfx ; gfx
+	gfx ImakuniCardGfx ; gfx
 	tx ImakuniName ; name
 	db PROMOSTAR ; rarity
 	db PROMOTIONAL | PRO ; sets
