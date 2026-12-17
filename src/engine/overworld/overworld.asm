@@ -177,7 +177,7 @@ EnterScript:
 
 ; redraws the background and removes textbox control
 ; preserves hl
-CloseTextBox:
+CloseTextBox::
 	push hl
 	farcall ReloadMapAfterTextClose
 	ld hl, wOverworldNPCFlags

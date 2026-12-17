@@ -32,7 +32,7 @@ _PCMenu:
 	farcall ReturnToOverworldWithCallback
 	jr .loop
 .exit
-	call CloseTextBox
+	farcall CloseTextBox
 	call DoFrameIfLCDEnabled
 	ldtx hl, TurnedPCOffText
 	call _Func_c891
@@ -98,7 +98,8 @@ _Func_c891:
 	ld hl, wd3b9
 	ld a, [hli]
 	or [hl]
-	call nz, CloseTextBox
+	jr z, .asm_c8a1
+	farcall CloseTextBox
 
 .asm_c8a1
 	xor a
