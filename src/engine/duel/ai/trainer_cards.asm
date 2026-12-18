@@ -2825,12 +2825,9 @@ AIDecide_EnergySearch:
 
 ; if any of the Basic Energy cards in the deck is useful
 ; for a play area Pokémon, then pick one of them and return carry.
+; otherwise, don't play Energy Search, since there's no Energy card
+; that any Pokemon in the play area can make use of.
 	call LookForUsefulEnergyCardInList
-	ret c
-
-; otherwise, just pick the first Basic Energy card that was found.
-	ld a, [wDuelTempList]
-	scf
 	ret
 
 
